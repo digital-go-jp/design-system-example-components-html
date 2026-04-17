@@ -1,0 +1,9 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "コンボボックス（選択支援）",
+  "files": {
+    "css": ["combobox-select.css"],
+    "js": ["combobox-select.js"]
+  },
+  "dependencies": ["button", "checkbox", "input-text", "select"]
+}

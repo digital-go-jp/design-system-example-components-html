@@ -1,0 +1,745 @@
+.dads-combobox-select {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  color: var(--color-neutral-solid-gray-800);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+}
+
+.dads-combobox-select:not(:defined) .dads-combobox-select__trigger,
+.dads-combobox-select:not(:defined) .dads-combobox-select__picker {
+  display: none;
+}
+
+/* Trigger Button */
+
+.dads-combobox-select__trigger {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: calc(8 / 16 * 1rem);
+  border: 1px solid var(--color-neutral-solid-gray-600);
+  background-color: var(--color-neutral-white);
+  padding: 0 calc(16 / 16 * 1rem);
+  gap: calc(16 / 16 * 1rem);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+.dads-combobox-select__trigger[data-size="sm"] {
+  height: calc(44 / 16 * 1rem);
+}
+
+.dads-combobox-select__trigger[data-size="md"] {
+  height: calc(48 / 16 * 1rem);
+}
+
+.dads-combobox-select__trigger[data-size="lg"] {
+  height: calc(56 / 16 * 1rem);
+}
+
+.dads-combobox-select__trigger:focus-visible {
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}
+
+@media (hover: hover) {
+  .dads-combobox-select__trigger:not(:disabled, [aria-disabled="true"]):hover {
+    border-color: var(--color-neutral-black);
+  }
+}
+
+/* Error state */
+
+.dads-combobox-select__trigger[aria-invalid="true"] {
+  border-color: var(--color-semantic-error-1);
+}
+
+@media (hover: hover) {
+  .dads-combobox-select__trigger[aria-invalid="true"]:not(
+    :disabled,
+    [aria-disabled="true"]
+  ):hover {
+    border-color: var(--color-primitive-red-1000);
+  }
+}
+
+.dads-combobox-select__error-text {
+  margin: calc(8 / 16 * 1rem) 0 0 0;
+  display: block;
+  color: var(--color-semantic-error-1);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/* Disabled state */
+
+.dads-combobox-select__trigger:is(:disabled, [aria-disabled="true"]) {
+  border-color: var(--color-neutral-solid-gray-420);
+  background-color: var(--color-neutral-solid-gray-50);
+  color: var(--color-neutral-solid-gray-420);
+}
+
+.dads-combobox-select__trigger:is(:disabled, [aria-disabled="true"])
+  .dads-combobox-select__opener {
+  border-color: var(--color-neutral-solid-gray-420);
+  background-color: var(--color-neutral-solid-gray-50);
+}
+
+.dads-combobox-select__trigger:is(:disabled, [aria-disabled="true"])
+  .dads-combobox-select__opener
+  > svg {
+  color: var(--color-neutral-solid-gray-420);
+}
+
+.dads-combobox-select__trigger:is(:disabled, [aria-disabled="true"])
+  .dads-combobox-select__trigger-label {
+  color: var(--color-neutral-solid-gray-420);
+}
+
+.dads-combobox-select__trigger:is(:disabled, [aria-disabled="true"])
+  .dads-combobox-select__trigger-chips
+  > span {
+  border-color: var(--color-neutral-solid-gray-420);
+  color: var(--color-neutral-solid-gray-420);
+}
+
+/* Opener (chevron box) */
+
+.dads-combobox-select__opener {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: calc(32 / 16 * 1rem);
+  height: calc(32 / 16 * 1rem);
+  border-radius: calc(4 / 16 * 1rem);
+  border: 1px solid var(--color-primitive-blue-1000);
+  background-color: var(--color-neutral-white);
+}
+
+.dads-combobox-select__trigger[data-size="md"] .dads-combobox-select__opener {
+  width: calc(28 / 16 * 1rem);
+  height: calc(28 / 16 * 1rem);
+}
+
+.dads-combobox-select__trigger[data-size="sm"] .dads-combobox-select__opener {
+  width: calc(24 / 16 * 1rem);
+  height: calc(24 / 16 * 1rem);
+}
+
+.dads-combobox-select__opener > svg {
+  width: calc(20 / 16 * 1rem);
+  height: calc(20 / 16 * 1rem);
+  color: var(--color-primitive-blue-1000);
+}
+
+.dads-combobox-select__trigger[data-size="sm"]
+  .dads-combobox-select__opener
+  > svg {
+  width: calc(16 / 16 * 1rem);
+  height: calc(16 / 16 * 1rem);
+}
+
+.dads-combobox-select__trigger[aria-expanded="true"]
+  .dads-combobox-select__opener
+  > svg {
+  transform: rotate(180deg);
+}
+
+/* Trigger label */
+
+.dads-combobox-select__trigger-label {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-neutral-solid-gray-900);
+  line-height: 1;
+}
+
+/* Chip Label (trigger selected values) */
+
+.dads-combobox-select__trigger-chips {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: calc(20 / 16 * 1rem);
+  line-height: calc(44 / 16 * 1rem);
+}
+
+.dads-combobox-select__trigger-chips > span {
+  display: inline;
+  box-sizing: border-box;
+  padding: calc(4 / 16 * 1rem) calc(8 / 16 * 1rem);
+  border-radius: calc(4 / 16 * 1rem);
+  border: 1px solid var(--color-neutral-solid-gray-700);
+  color: var(--color-neutral-solid-gray-800);
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+.dads-combobox-select__trigger-chips > span + span {
+  margin-left: calc(4 / 16 * 1rem);
+}
+
+.dads-combobox-select__trigger[data-size="md"]
+  .dads-combobox-select__trigger-chips {
+  font-size: calc(17 / 16 * 1rem);
+}
+
+.dads-combobox-select__trigger[data-size="md"]
+  .dads-combobox-select__trigger-chips
+  > span {
+  padding: calc(2 / 16 * 1rem) calc(4 / 16 * 1rem);
+}
+
+.dads-combobox-select__trigger[data-size="sm"]
+  .dads-combobox-select__trigger-chips {
+  font-size: calc(16 / 16 * 1rem);
+}
+
+.dads-combobox-select__trigger[data-size="sm"]
+  .dads-combobox-select__trigger-chips
+  > span {
+  padding: calc(2 / 16 * 1rem) calc(4 / 16 * 1rem);
+}
+
+/* Picker (Popover) */
+
+.dads-combobox-select__picker {
+  position: fixed;
+  right: auto;
+  bottom: auto;
+  margin: 0;
+  display: none;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: clip;
+  border: 1px solid var(--color-neutral-solid-gray-500);
+  background-color: var(--color-neutral-white);
+  box-shadow: var(--elevation-1);
+  padding: 0;
+}
+
+.dads-combobox-select__picker:popover-open {
+  display: flex;
+  opacity: 0;
+}
+
+.dads-combobox-select__picker[data-positioned] {
+  opacity: 1;
+}
+
+.dads-combobox-select__picker > :not(.dads-combobox-select__listbox) {
+  flex-shrink: 0;
+}
+
+.dads-combobox-select__picker[data-scroll-panel] {
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* Search Field */
+
+.dads-combobox-select__search {
+  padding: calc(16 / 16 * 1rem);
+}
+
+.dads-combobox-select .dads-input-text {
+  position: relative;
+}
+
+.dads-combobox-select .dads-input-text > svg {
+  position: absolute;
+  top: 0;
+  left: calc(16 / 16 * 1rem);
+  bottom: 0;
+  margin: auto 0;
+  width: calc(24 / 16 * 1rem);
+  height: calc(24 / 16 * 1rem);
+  color: var(--color-neutral-solid-gray-600);
+  pointer-events: none;
+}
+
+.dads-combobox-select .dads-input-text__input {
+  width: 100%;
+  padding-left: calc(48 / 16 * 1rem);
+}
+
+.dads-combobox-select .dads-input-text__input:focus-visible {
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}
+
+/* Controls */
+
+.dads-combobox-select__controls {
+  margin-top: calc(-16 / 16 * 1rem);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(8 / 16 * 1rem);
+  padding: calc(8 / 16 * 1rem);
+}
+
+.dads-combobox-select__picker[data-size="sm"] .dads-combobox-select__controls {
+  padding-top: calc(4 / 16 * 1rem);
+  padding-bottom: calc(4 / 16 * 1rem);
+}
+
+.dads-combobox-select__controls .dads-button[data-size="md"] {
+  min-width: 0;
+  padding-left: calc(8 / 16 * 1rem);
+  padding-right: calc(8 / 16 * 1rem);
+}
+
+.dads-combobox-select__sort-button > svg {
+  width: calc(24 / 16 * 1rem);
+  height: calc(24 / 16 * 1rem);
+}
+
+/* Sort icon state toggling */
+
+.dads-combobox-select__sort-button[data-sort="none"]
+  .dads-combobox-select__sort-icon-none {
+  fill: currentcolor;
+}
+
+.dads-combobox-select__sort-button[data-sort="asc"]
+  .dads-combobox-select__sort-icon-asc {
+  fill: currentcolor;
+}
+
+.dads-combobox-select__sort-button[data-sort="desc"]
+  .dads-combobox-select__sort-icon-desc {
+  fill: currentcolor;
+}
+
+/* Listbox */
+
+.dads-combobox-select__listbox {
+  border-top: 1px solid var(--color-neutral-solid-gray-420);
+  overflow-y: auto;
+  max-height: 80vh;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-neutral-solid-gray-600) transparent;
+}
+
+.dads-combobox-select__listbox:focus-visible {
+  outline: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.dads-combobox-select__picker[data-scroll-panel]
+  .dads-combobox-select__listbox {
+  flex-shrink: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+.dads-combobox-select__option {
+  display: flex;
+  align-items: center;
+  padding: calc(16 / 16 * 1rem);
+  gap: calc(8 / 16 * 1rem);
+  background-color: var(--color-neutral-white);
+  cursor: default;
+}
+
+.dads-combobox-select__picker[data-size="md"] .dads-combobox-select__option {
+  padding-top: calc(12 / 16 * 1rem);
+  padding-bottom: calc(12 / 16 * 1rem);
+}
+
+.dads-combobox-select__picker[data-size="sm"] .dads-combobox-select__option {
+  padding-top: calc(8 / 16 * 1rem);
+  padding-bottom: calc(8 / 16 * 1rem);
+}
+
+/* Hidden filtered out option */
+.dads-combobox-select__option[hidden] {
+  display: none;
+}
+
+/* Selected state */
+
+.dads-combobox-select__option[aria-selected="true"] {
+  background-color: var(--color-primitive-blue-100);
+}
+
+/* Option focus */
+
+.dads-combobox-select__option:focus-visible,
+.dads-combobox-select__no-results:focus-visible {
+  background-color: var(--color-primitive-yellow-300);
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(-4 / 16 * 1rem);
+}
+
+.dads-combobox-select__option[aria-selected="true"]:focus-visible {
+  background-color: var(--color-primitive-blue-100);
+  box-shadow: inset 0 0 0 calc(6 / 16 * 1rem) var(--color-primitive-yellow-300);
+}
+
+@media (hover: hover) {
+  .dads-combobox-select__option:not(
+    [aria-disabled="true"],
+    :focus-visible
+  ):hover {
+    background-color: var(--color-neutral-solid-gray-50);
+  }
+
+  .dads-combobox-select__option[aria-selected="true"]:not(
+    [aria-disabled="true"],
+    :focus-visible
+  ):hover {
+    background-color: var(--color-primitive-blue-50);
+  }
+
+  .dads-combobox-select__option:not([aria-disabled="true"]):hover
+    .dads-combobox-select__option-label {
+    text-decoration: underline;
+    text-underline-offset: calc(3 / 16 * 1rem);
+  }
+
+  .dads-combobox-select__option:not([aria-disabled="true"]):hover
+    .dads-combobox-select__option-sub-label {
+    text-decoration: underline;
+    text-underline-offset: calc(3 / 16 * 1rem);
+  }
+}
+
+/* Disabled option */
+
+.dads-combobox-select__option[aria-disabled="true"] {
+  color: var(--color-neutral-solid-gray-420);
+}
+
+.dads-combobox-select__option[aria-disabled="true"][aria-selected="true"] {
+  background-color: var(--color-neutral-solid-gray-50);
+}
+
+/* Checkbox (multiple select mode) */
+
+.dads-combobox-select__option-check {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  width: calc(24 / 16 * 1rem);
+  height: calc(24 / 16 * 1rem);
+  border-radius: calc(2 / 16 * 1rem);
+  border: calc(2 / 16 * 1rem) solid var(--color-neutral-solid-gray-600);
+  background-color: var(--color-neutral-white);
+  background-clip: padding-box;
+  margin: calc(4 / 16 * 1rem);
+}
+
+/* Hover: gray circle via box-shadow */
+@media (hover: hover) and (forced-colors: none) {
+  .dads-combobox-select__option:not([aria-disabled="true"]):hover
+    .dads-combobox-select__option-check {
+    box-shadow: 0 0 0 calc(4 / 16 * 1rem) var(--color-neutral-solid-gray-420);
+  }
+}
+
+/* Hover: unchecked inner border goes black */
+@media (hover: hover) and (forced-colors: none) {
+  .dads-combobox-select__option:not(
+      [aria-disabled="true"],
+      [aria-selected="true"]
+    ):hover
+    .dads-combobox-select__option-check {
+    border-color: var(--color-neutral-black);
+  }
+}
+
+/* Checked state */
+.dads-combobox-select__option[aria-selected="true"]
+  .dads-combobox-select__option-check {
+  border-color: var(--color-primitive-blue-900);
+  background-color: var(--color-primitive-blue-900);
+  color: var(--color-neutral-white);
+}
+
+/* Hover + checked: darker blue */
+@media (hover: hover) and (forced-colors: none) {
+  .dads-combobox-select__option[aria-selected="true"]:not(
+      [aria-disabled="true"]
+    ):hover
+    .dads-combobox-select__option-check {
+    border-color: var(--color-primitive-blue-1100);
+    background-color: var(--color-primitive-blue-1100);
+  }
+}
+
+/* Disabled unchecked */
+.dads-combobox-select__option[aria-disabled="true"]
+  .dads-combobox-select__option-check {
+  background-color: var(--color-neutral-solid-gray-50);
+  border-color: var(--color-neutral-solid-gray-300);
+}
+
+/* Disabled + checked */
+.dads-combobox-select__option[aria-selected="true"][aria-disabled="true"]
+  .dads-combobox-select__option-check {
+  border-color: var(--color-neutral-solid-gray-300);
+  background-color: var(--color-neutral-solid-gray-300);
+}
+
+/* Check icon */
+.dads-combobox-select__option-check > svg {
+  width: calc(20 / 16 * 1rem);
+  height: calc(20 / 16 * 1rem);
+  display: none;
+}
+
+.dads-combobox-select__option[aria-selected="true"]
+  .dads-combobox-select__option-check
+  > svg {
+  display: block;
+}
+
+.dads-combobox-select__check-state,
+.dads-combobox-select__option-group-label {
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  position: absolute !important;
+  white-space: nowrap !important;
+  width: 1px !important;
+}
+
+/* Option text */
+
+.dads-combobox-select__option-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.dads-combobox-select__option-label {
+  font-size: calc(18 / 16 * 1rem);
+  line-height: 1.6;
+  color: var(--color-neutral-solid-gray-900);
+  letter-spacing: 0.02em;
+}
+
+.dads-combobox-select__option[aria-selected="true"]
+  .dads-combobox-select__option-label {
+  color: var(--color-primitive-blue-1000);
+  font-weight: bold;
+}
+
+.dads-combobox-select__option-sub-label {
+  margin-left: calc(8 / 16 * 1rem);
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+  color: var(--color-neutral-solid-gray-600);
+  letter-spacing: 0.02em;
+}
+
+.dads-combobox-select__option[aria-selected="true"]
+  .dads-combobox-select__option-sub-label {
+  color: var(--color-neutral-solid-gray-600);
+}
+
+.dads-combobox-select__option[aria-disabled="true"]
+  .dads-combobox-select__option-label {
+  color: var(--color-neutral-solid-gray-420);
+}
+
+.dads-combobox-select__option[aria-disabled="true"]
+  .dads-combobox-select__option-sub-label {
+  color: var(--color-neutral-solid-gray-420);
+}
+
+/* Search match highlight */
+.dads-combobox-select__option mark {
+  margin: 0 -2px;
+  border: 2px solid var(--color-primitive-cyan-900);
+  background-color: var(--color-primitive-cyan-200);
+  color: inherit;
+}
+
+/* No Results */
+
+.dads-combobox-select__no-results {
+  padding: calc(16 / 16 * 1rem);
+  color: var(--color-neutral-solid-gray-900);
+  font-size: calc(18 / 16 * 1rem);
+  line-height: 1.6;
+}
+
+.dads-combobox-select__picker[data-size="md"]
+  .dads-combobox-select__no-results {
+  padding: calc(12 / 16 * 1rem) calc(16 / 16 * 1rem);
+}
+
+.dads-combobox-select__picker[data-size="sm"]
+  .dads-combobox-select__no-results {
+  padding: calc(8 / 16 * 1rem) calc(16 / 16 * 1rem);
+}
+
+/* Optgroup */
+
+.dads-combobox-select__group-label {
+  padding: calc(16 / 16 * 1rem);
+  font-weight: bold;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+  color: var(--color-neutral-solid-gray-900);
+}
+
+.dads-combobox-select__picker[data-size="md"]
+  .dads-combobox-select__group-label {
+  padding-top: calc(12 / 16 * 1rem);
+  padding-bottom: calc(12 / 16 * 1rem);
+}
+
+.dads-combobox-select__picker[data-size="sm"]
+  .dads-combobox-select__group-label {
+  padding-top: calc(8 / 16 * 1rem);
+  padding-bottom: calc(8 / 16 * 1rem);
+}
+
+.dads-combobox-select__group-label[data-disabled] {
+  color: var(--color-neutral-solid-gray-420);
+}
+
+.dads-combobox-select__group-child-icon {
+  flex-shrink: 0;
+  width: calc(12 / 16 * 1rem);
+  height: calc(26 / 16 * 1rem);
+  color: var(--color-neutral-solid-gray-536);
+}
+
+.dads-combobox-select__option[aria-selected="true"]
+  .dads-combobox-select__group-child-icon {
+  stroke-width: 2;
+  color: var(--color-neutral-solid-gray-900);
+}
+
+/* Forced Colors Mode */
+
+@media (forced-colors: active) {
+  .dads-combobox-select__trigger:is(:disabled, [aria-disabled="true"]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .dads-combobox-select__trigger:is(:disabled, [aria-disabled="true"])
+    .dads-combobox-select__opener {
+    border-color: GrayText;
+  }
+
+  .dads-combobox-select__trigger:is(:disabled, [aria-disabled="true"])
+    .dads-combobox-select__opener
+    > svg {
+    color: GrayText;
+  }
+
+  .dads-combobox-select__opener {
+    border-color: ButtonText;
+  }
+
+  .dads-combobox-select__opener > svg {
+    color: ButtonText;
+  }
+
+  .dads-combobox-select .dads-input-text > svg {
+    color: CanvasText;
+  }
+
+  .dads-combobox-select__group-child-icon {
+    color: CanvasText;
+  }
+
+  .dads-combobox-select__option[aria-selected="true"] {
+    background-color: Highlight !important;
+  }
+
+  .dads-combobox-select__option[aria-selected="true"]
+    .dads-combobox-select__option-text,
+  .dads-combobox-select__option[aria-selected="true"]
+    .dads-combobox-select__option-label,
+  .dads-combobox-select__option[aria-selected="true"]
+    .dads-combobox-select__option-sub-label,
+  .dads-combobox-select__option[aria-selected="true"]
+    .dads-combobox-select__group-child-icon {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .dads-combobox-select__option[aria-disabled="true"]
+    .dads-combobox-select__option-label {
+    color: GrayText;
+  }
+
+  .dads-combobox-select__option[aria-disabled="true"]
+    .dads-combobox-select__option-sub-label {
+    color: GrayText;
+  }
+
+  .dads-combobox-select__no-results {
+    color: GrayText;
+  }
+
+  .dads-combobox-select__option:focus-visible,
+  .dads-combobox-select__no-results:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .dads-combobox-select__option[aria-selected="true"]:focus-visible {
+    outline-color: HighlightText;
+    outline-offset: calc(-6 / 16 * 1rem);
+  }
+
+  .dads-combobox-select__option mark {
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .dads-combobox-select__option-check {
+    border-color: ButtonText;
+    background-color: Canvas;
+  }
+
+  .dads-combobox-select__option[aria-selected="true"]
+    .dads-combobox-select__option-check {
+    border-color: Highlight;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .dads-combobox-select__option[aria-disabled="true"]
+    .dads-combobox-select__option-check {
+    border-color: GrayText;
+    background-color: Canvas;
+  }
+
+  .dads-combobox-select__option[aria-selected="true"][aria-disabled="true"]
+    .dads-combobox-select__option-check {
+    border-color: GrayText;
+    background-color: GrayText;
+  }
+
+  .dads-combobox-select__group-label[data-disabled] {
+    color: GrayText;
+  }
+}
