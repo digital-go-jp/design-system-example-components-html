@@ -1,5 +1,3 @@
-let activeExpandedComponent = null;
-
 export class FileUpload extends HTMLElement {
   /**
    * @typedef {Object} FileInfo
@@ -47,6 +45,7 @@ export class FileUpload extends HTMLElement {
     this.#abort = new AbortController();
 
     this.#viewportOverlay = this.querySelector("[data-js-viewport-overlay]");
+    this.#setViewportOverlayLabel();
     if (this.#viewportOverlay) {
       document.body.appendChild(this.#viewportOverlay);
     }
@@ -104,12 +103,6 @@ export class FileUpload extends HTMLElement {
     this.#updateUI();
   }
 
-  #setExpandedDropArea(expanded) {
-    if (this.#expandDropAreaCheckbox) {
-      this.#expandDropAreaCheckbox.checked = expanded;
-    }
-  }
-
   #clearAllTimers() {
     for (const key in this.#timers) {
       clearTimeout(this.#timers[key]);
@@ -160,6 +153,7 @@ export class FileUpload extends HTMLElement {
       (e) => {
         e.preventDefault();
         e.dataTransfer.dropEffect = "copy";
+        this.#resetDropZoneDragOverTimeout(dropZone);
       },
       { signal },
     );
@@ -195,41 +189,25 @@ export class FileUpload extends HTMLElement {
       { signal },
     );
 
-    this.#expandDropAreaCheckbox?.addEventListener(
-      "change",
-      (e) => {
-        if (e.target.checked) {
-          if (activeExpandedComponent && activeExpandedComponent !== this) {
-            activeExpandedComponent.#setExpandedDropArea(false);
-          }
-          activeExpandedComponent = this;
-        } else {
-          if (activeExpandedComponent === this) {
-            activeExpandedComponent = null;
-          }
-        }
-      },
-      { signal },
-    );
-
-    document.documentElement.addEventListener(
+    document.addEventListener(
       "dragover",
       (e) => {
-        if (this.#expandDropAreaCheckbox?.checked) {
+        if (!this.#hasFiles(e)) return;
+
+        if (this.#dropAreaSize === "viewport" && this.#isDropAreaInViewport) {
           e.preventDefault();
           this.#showViewportOverlay();
         }
+
+        this.#resetWindowDragOverTimeout();
       },
       { signal },
     );
 
-    this.#viewportOverlay?.addEventListener(
-      "dragenter",
+    document.addEventListener(
+      "drop",
       () => {
-        this.#dragCounter++;
-        if (this.#dragCounter === 1) {
-          this.#startDropAnnounce();
-        }
+        this.#resetWindowDropArea();
       },
       { signal },
     );
@@ -239,24 +217,8 @@ export class FileUpload extends HTMLElement {
       (e) => {
         e.preventDefault();
         e.stopPropagation();
-        this.#resetDragOverTimeout();
+        this.#resetWindowDragOverTimeout();
         e.dataTransfer.dropEffect = "copy";
-      },
-      { signal },
-    );
-
-    this.#viewportOverlay?.addEventListener(
-      "dragleave",
-      () => {
-        this.#dragCounter--;
-        if (this.#dragCounter === 0) {
-          this.#hideViewportOverlay();
-          this.#stopDropAnnounce();
-          this.#announceText(
-            this.#getMessage("announce", "dropUnavailable"),
-            true,
-          );
-        }
       },
       { signal },
     );
@@ -265,9 +227,7 @@ export class FileUpload extends HTMLElement {
       "drop",
       (e) => {
         e.preventDefault();
-        this.#dragCounter = 0;
-        this.#hideViewportOverlay();
-        this.#stopDropAnnounce();
+        this.#resetWindowDropArea();
 
         const files = Array.from(e.dataTransfer?.files || []);
         this.addFiles(files);
@@ -326,26 +286,64 @@ export class FileUpload extends HTMLElement {
     }, 100);
   }
 
-  #resetDragOverTimeout() {
-    clearTimeout(this.#timers.dragover);
+  #resetDropZoneDragOverTimeout(dropZone) {
+    clearTimeout(this.#timers.dropZoneDragOver);
 
-    this.#timers.dragover = setTimeout(() => {
-      if (
-        this.#viewportOverlay &&
-        !this.#viewportOverlay.hasAttribute("hidden")
-      ) {
-        this.#dragCounter = 0;
-        this.#hideViewportOverlay();
-      }
-    }, 300);
+    this.#timers.dropZoneDragOver = setTimeout(() => {
+      this.#dragCounter = 0;
+      dropZone.removeAttribute("data-dragover");
+      this.#stopDropAnnounce();
+    }, 400);
+  }
+
+  #resetWindowDragOverTimeout() {
+    clearTimeout(this.#timers.windowDragOver);
+
+    this.#timers.windowDragOver = setTimeout(() => {
+      this.#resetWindowDropArea(true);
+    }, 400);
   }
 
   #showViewportOverlay() {
-    this.#viewportOverlay.removeAttribute("hidden");
+    if (!this.#viewportOverlay?.hidden) return;
+
+    this.#viewportOverlay?.removeAttribute("hidden");
+    this.#startDropAnnounce();
+  }
+
+  #setViewportOverlayLabel() {
+    const inputId = this.#fallbackInput.id;
+    if (!inputId) return;
+
+    const label = document.querySelector(`label[for="${CSS.escape(inputId)}"]`);
+    const overlayLabel = this.#viewportOverlay?.querySelector(
+      "[data-js-viewport-overlay-label]",
+    );
+    if (!label || !overlayLabel) return;
+
+    const labelContent = label.cloneNode(true);
+    labelContent
+      .querySelector(".dads-form-control-label__requirement")
+      ?.remove();
+    overlayLabel.textContent = labelContent.textContent.trim();
+    overlayLabel.removeAttribute("hidden");
   }
 
   #hideViewportOverlay() {
-    this.#viewportOverlay.setAttribute("hidden", "");
+    this.#viewportOverlay?.setAttribute("hidden", "");
+  }
+
+  #resetWindowDropArea(announceUnavailable = false) {
+    const wasVisible = this.#viewportOverlay && !this.#viewportOverlay.hidden;
+    this.#hideViewportOverlay();
+    this.#stopDropAnnounce();
+    if (wasVisible && announceUnavailable) {
+      this.#announceText(this.#getMessage("announce", "dropUnavailable"), true);
+    }
+  }
+
+  #hasFiles(event) {
+    return event.dataTransfer?.types.includes("Files");
   }
 
   #focusAfterFileRemoval(index) {
@@ -479,13 +477,7 @@ export class FileUpload extends HTMLElement {
     this.#updateErrorMessages();
     this.#updateFileList();
 
-    if (this.files.length === 0) {
-      this.#emptyMessage.removeAttribute("hidden");
-      this.#fileList.setAttribute("hidden", "");
-    } else {
-      this.#emptyMessage.setAttribute("hidden", "");
-      this.#fileList.removeAttribute("hidden");
-    }
+    this.#fileList.toggleAttribute("hidden", this.files.length === 0);
 
     this.setAttribute("data-multiple", this.#isMultiple ? "true" : "false");
 
@@ -498,7 +490,7 @@ export class FileUpload extends HTMLElement {
 
   #updateSelectedFilesMessage() {
     if (this.files.length === 0) {
-      this.#selectSummary.textContent = "";
+      this.#selectSummary.textContent = "ファイルが選択されていません";
       return;
     }
 
@@ -607,10 +599,6 @@ export class FileUpload extends HTMLElement {
     return this.querySelector("[data-js-select-button]");
   }
 
-  get #emptyMessage() {
-    return this.querySelector("[data-js-empty-message]");
-  }
-
   get #fileList() {
     return this.querySelector("[data-js-file-list]");
   }
@@ -621,10 +609,6 @@ export class FileUpload extends HTMLElement {
 
   get #fileItemTemplate() {
     return this.querySelector("[data-js-template]");
-  }
-
-  get #expandDropAreaCheckbox() {
-    return this.querySelector("[data-js-expand-drop-area]");
   }
 
   get #announcer() {
@@ -641,6 +625,24 @@ export class FileUpload extends HTMLElement {
 
   get #isMultiple() {
     return this.#fallbackInput.hasAttribute("multiple");
+  }
+
+  get #dropAreaSize() {
+    return this.getAttribute("data-drop-area-size") || "viewport";
+  }
+
+  get #isDropAreaInViewport() {
+    const dropArea = this.#dropArea;
+    if (!dropArea?.checkVisibility()) return false;
+
+    const rect = dropArea.getBoundingClientRect();
+
+    return (
+      rect.bottom > 0 &&
+      rect.right > 0 &&
+      rect.top < window.innerHeight &&
+      rect.left < window.innerWidth
+    );
   }
 }
 

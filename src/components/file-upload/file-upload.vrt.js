@@ -5,6 +5,6 @@ const { dirname } = import.meta;
 
 resetCssVrt("file-upload-playground", path.join(dirname, "playground.html"));
 resetCssVrt(
-  "file-upload-with-existing-files",
-  path.join(dirname, "with-existing-files.html"),
+  "file-upload-multiple-files-selected",
+  path.join(dirname, "multiple-files-selected.html"),
 );

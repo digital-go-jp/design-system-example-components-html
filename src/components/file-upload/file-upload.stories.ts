@@ -1,10 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/html-vite";
-import type { HTMLElement } from "node-html-parser";
 import { HtmlFragment } from "../../helpers/html-fragment";
 
 import "./file-upload";
 import "../button/button.css";
-import "../checkbox/checkbox.css";
 import "./file-upload.css";
 import "../form-control-label/form-control-label.css";
 import "../heading/heading.css";
@@ -12,12 +10,11 @@ import "./file-upload.stories.css";
 import "../input-text/input-text.css";
 import "../date-picker/date-picker.css";
 import "../date-picker/date-picker";
-import nonExpandable from "./non-expandable.html?raw";
+import fileError from "./file-error.html?raw";
+import multipleFilesSelected from "./multiple-files-selected.html?raw";
+import nonExpandingDropArea from "./non-expanding-drop-area.html?raw";
 import playground from "./playground.html?raw";
-import singleFile from "./single-file.html?raw";
-import withError from "./with-error.html?raw";
-import withExistingFiles from "./with-existing-files.html?raw";
-import withFormControlLabel from "./with-form-control-label.html?raw";
+import singleFileSelected from "./single-file-selected.html?raw";
 import withoutDropArea from "./without-drop-area.html?raw";
 
 const meta = {
@@ -35,8 +32,8 @@ interface FileUploadPlaygroundProps {
 
 export const Playground: StoryObj<FileUploadPlaygroundProps> = {
   render: (args) => {
-    const fragment = new HtmlFragment(playground, "dads-file-upload");
-    const fileUpload = fragment.root;
+    const fragment = new HtmlFragment(playground, ".dads-form-control-label");
+    const fileUpload = fragment.root.querySelector("dads-file-upload");
     const input = fileUpload?.querySelector(".dads-file-upload__input");
 
     if (!fileUpload) throw new Error();
@@ -79,20 +76,20 @@ export const Playground: StoryObj<FileUploadPlaygroundProps> = {
   },
 };
 
-export const WithFormControlLabel = () =>
-  new HtmlFragment(withFormControlLabel, ".dads-form-control-label").toString();
+export const MultipleFilesSelected = () =>
+  new HtmlFragment(
+    multipleFilesSelected,
+    ".dads-form-control-label",
+  ).toString();
 
-export const WithExistingFiles = () =>
-  new HtmlFragment(withExistingFiles, ".dads-file-upload").toString();
+export const NonExpandingDropArea = () =>
+  new HtmlFragment(nonExpandingDropArea, ".dads-form-control-label").toString();
 
 export const WithoutDropArea = () =>
-  new HtmlFragment(withoutDropArea, ".dads-file-upload").toString();
+  new HtmlFragment(withoutDropArea, ".dads-form-control-label").toString();
 
-export const NonExpandable = () =>
-  new HtmlFragment(nonExpandable, ".dads-file-upload").toString();
+export const SingleFileSelected = () =>
+  new HtmlFragment(singleFileSelected, ".dads-form-control-label").toString();
 
-export const SingleFile = () =>
-  new HtmlFragment(singleFile, ".dads-file-upload").toString();
-
-export const WithError = () =>
-  new HtmlFragment(withError, ".dads-file-upload").toString();
+export const FileError = () =>
+  new HtmlFragment(fileError, ".dads-form-control-label").toString();
