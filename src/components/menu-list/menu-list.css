@@ -30,7 +30,6 @@
   font: inherit;
   letter-spacing: inherit;
   text-decoration: none;
-  text-decoration-thickness: calc(1 / 16 * 1rem);
 }
 
 .dads-menu-list__item[data-size="regular"] {
@@ -78,20 +77,6 @@
   color: var(--color-key-1000);
 }
 
-@media (hover: hover) {
-  .dads-menu-list__item:hover {
-    background-color: var(--color-neutral-solid-gray-50);
-    text-decoration: underline;
-    text-underline-offset: calc(3 / 16 * 1rem);
-  }
-
-  .dads-menu-list__item[data-current]:hover,
-  .dads-menu-list__item:has(+ * [data-current]):hover {
-    background-color: var(--color-key-50);
-    color: var(--color-key-900);
-  }
-}
-
 .dads-menu-list__item:focus-visible {
   position: relative;
   z-index: 1;
@@ -132,6 +117,24 @@
   margin-right: calc(-4 / 16 * 1rem);
   margin-left: auto;
   flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .dads-menu-list__item:hover {
+    background-color: var(--color-neutral-solid-gray-50);
+  }
+
+  .dads-menu-list__item[data-current]:hover,
+  .dads-menu-list__item:has(+ * [data-current]):hover {
+    background-color: var(--color-key-50);
+    color: var(--color-key-900);
+  }
+
+  .dads-menu-list__item:hover .dads-menu-list__label {
+    text-decoration: underline;
+    text-underline-offset: calc(3 / 16 * 1rem);
+    text-decoration-thickness: calc(1 / 16 * 1rem);
+  }
 }
 
 .dads-menu-list__item[data-expanded] .dads-menu-list__end-icon {
