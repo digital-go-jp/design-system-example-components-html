@@ -11,15 +11,17 @@ const MENU_HTML = `
     メニュー
   </button>
   <div class="dads-menu-list-box__popup" data-js-popup hidden>
-    <ul id="menu-1" class="dads-menu-list" data-js-menu role="menu" aria-labelledby="opener-1">
-      <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目1</span></button></li>
-      <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目2</span></button></li>
-      <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目3</span></button></li>
-      <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目4</span></button></li>
-      <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目5</span></button></li>
-      <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目6</span></button></li>
-      <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目7</span></button></li>
-    </ul>
+    <div class="dads-menu-list">
+      <ul id="menu-1" class="dads-menu-list__list" data-js-menu role="menu" aria-labelledby="opener-1">
+        <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目1</span></button></li>
+        <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目2</span></button></li>
+        <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目3</span></button></li>
+        <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目4</span></button></li>
+        <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目5</span></button></li>
+        <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目6</span></button></li>
+        <li role="presentation"><button class="dads-menu-list__item" type="button" role="menuitem" data-js-menu-item tabindex="-1"><span class="dads-menu-list__label">メニュー項目7</span></button></li>
+      </ul>
+    </div>
   </div>
 </dads-menu-list-box>
 <button id="outside-btn" type="button">外部ボタン</button>
