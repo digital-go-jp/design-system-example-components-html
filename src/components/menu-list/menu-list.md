@@ -118,7 +118,7 @@
 子メニューにはCSSカスタムプロパティ`--menu-list-indentation`でインデントレベルを設定します。
 
 ```html
-<ul class="dads-menu-list" style="--menu-list-indentation: 1;">
+<ul class="dads-menu-list__list" style="--menu-list-indentation: 1;">
   <!-- 子メニュー項目 -->
 </ul>
 ```
