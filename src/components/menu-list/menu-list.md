@@ -37,7 +37,7 @@
 | 属性 | 値 | 説明 |
 | --- | --- | --- |
 | `data-type` | `standard`, `box` | メニュー項目のスタイル。`standard`は角丸、`box`は矩形 |
-| `data-size` | `regular`, `small` | メニュー項目のサイズ |
+| `data-size` | `regular`, `small` | メニュー項目またはカテゴリータイトルのサイズ |
 
 ### 状態属性
 
@@ -53,6 +53,12 @@
 | `--menu-list-indentation` | インデントレベル（子メニューに`1`、孫メニューに`2`など） |
 
 ## 使い方
+
+### カテゴリータイトルの追加
+
+メニュー項目をカテゴリーごとにまとめる場合は、`dads-menu-list__title`を配置します。文書の見出し構造に合わせた見出し要素を使用し、`data-size="regular"`または`data-size="small"`でサイズを指定します。タイトルの先頭には`dads-menu-list__front-icon`も配置できます。
+
+[with-category-title.html](./with-category-title.html#body>.dads-menu-list)
 
 ### メニュー項目の要素
 
