@@ -3450,6 +3450,168 @@
         ]
       }
     },
+    "mega-menu": {
+      "name": "メガメニュー",
+      "sourceDir": "src/components/mega-menu",
+      "files": {
+        "css": [
+          "src/components/mega-menu/mega-menu.css"
+        ],
+        "js": [
+          "src/components/mega-menu/mega-menu.js"
+        ]
+      },
+      "dependencies": [
+        "horizontal-menu",
+        "link",
+        "menu-list"
+      ],
+      "documentation": {
+        "markdown": "src/components/mega-menu/mega-menu.md",
+        "assets": [],
+        "references": [
+          {
+            "type": "story",
+            "entryId": "components-メガメニュー--normal",
+            "exportName": "Normal",
+            "parameters": {
+              "controls": ""
+            }
+          },
+          {
+            "type": "example",
+            "exampleId": "normal",
+            "selector": ".horizontal-menu-container,style"
+          },
+          {
+            "type": "storybook",
+            "entryId": "components-メガメニュー--with-banners"
+          },
+          {
+            "type": "example",
+            "exampleId": "with-banners",
+            "selector": ".dads-horizontal-menu__item:first-child>dads-mega-menu"
+          },
+          {
+            "type": "storybook",
+            "entryId": "components-メガメニュー--with-close-button"
+          },
+          {
+            "type": "example",
+            "exampleId": "with-close-button",
+            "selector": ".dads-horizontal-menu__item:first-child>dads-mega-menu,style"
+          }
+        ]
+      },
+      "examples": {
+        "decorated": {
+          "html": "src/components/mega-menu/decorated.html",
+          "dependencies": [],
+          "additionalFiles": {
+            "css": [],
+            "js": [],
+            "assets": []
+          },
+          "externalResources": {
+            "css": [],
+            "js": [
+              {
+                "src": "https://unpkg.com/@oddbird/popover-polyfill@0.7.2/dist/popover.iife.min.js",
+                "integrity": "sha384-UPHfXALc8wzafTEFaV7seMkXIskgNyALkTVHp9oDGKZNWowhLJX5KLXlbcePh6IC",
+                "crossorigin": "anonymous"
+              }
+            ]
+          }
+        },
+        "normal": {
+          "html": "src/components/mega-menu/normal.html",
+          "dependencies": [],
+          "additionalFiles": {
+            "css": [],
+            "js": [],
+            "assets": []
+          },
+          "externalResources": {
+            "css": [],
+            "js": [
+              {
+                "src": "https://unpkg.com/@oddbird/popover-polyfill@0.7.2/dist/popover.iife.min.js",
+                "integrity": "sha384-UPHfXALc8wzafTEFaV7seMkXIskgNyALkTVHp9oDGKZNWowhLJX5KLXlbcePh6IC",
+                "crossorigin": "anonymous"
+              }
+            ]
+          }
+        },
+        "with-banners": {
+          "html": "src/components/mega-menu/with-banners.html",
+          "dependencies": [],
+          "additionalFiles": {
+            "css": [],
+            "js": [],
+            "assets": []
+          },
+          "externalResources": {
+            "css": [],
+            "js": [
+              {
+                "src": "https://unpkg.com/@oddbird/popover-polyfill@0.7.2/dist/popover.iife.min.js",
+                "integrity": "sha384-UPHfXALc8wzafTEFaV7seMkXIskgNyALkTVHp9oDGKZNWowhLJX5KLXlbcePh6IC",
+                "crossorigin": "anonymous"
+              }
+            ]
+          }
+        },
+        "with-close-button": {
+          "html": "src/components/mega-menu/with-close-button.html",
+          "dependencies": [],
+          "additionalFiles": {
+            "css": [],
+            "js": [],
+            "assets": []
+          },
+          "externalResources": {
+            "css": [],
+            "js": [
+              {
+                "src": "https://unpkg.com/@oddbird/popover-polyfill@0.7.2/dist/popover.iife.min.js",
+                "integrity": "sha384-UPHfXALc8wzafTEFaV7seMkXIskgNyALkTVHp9oDGKZNWowhLJX5KLXlbcePh6IC",
+                "crossorigin": "anonymous"
+              }
+            ]
+          }
+        }
+      },
+      "storybook": {
+        "title": "Components/メガメニュー",
+        "defaultEntryId": "components-メガメニュー--docs",
+        "defaultEntryPath": "/docs/components-メガメニュー--docs",
+        "docs": {
+          "id": "components-メガメニュー--docs"
+        },
+        "stories": [
+          {
+            "id": "components-メガメニュー--normal",
+            "name": "Normal",
+            "exportName": "Normal"
+          },
+          {
+            "id": "components-メガメニュー--decorated",
+            "name": "Decorated",
+            "exportName": "Decorated"
+          },
+          {
+            "id": "components-メガメニュー--with-banners",
+            "name": "With Banners",
+            "exportName": "WithBanners"
+          },
+          {
+            "id": "components-メガメニュー--with-close-button",
+            "name": "With Close Button",
+            "exportName": "WithCloseButton"
+          }
+        ]
+      }
+    },
     "menu-list": {
       "name": "メニューリスト",
       "sourceDir": "src/components/menu-list",

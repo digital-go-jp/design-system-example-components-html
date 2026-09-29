@@ -1,0 +1,167 @@
+.dads-mega-menu {
+  --_mega-menu-margin: calc(16 / 16 * 1rem);
+  --_mega-menu-top: var(--_mega-menu-margin);
+  --_mega-menu-left: var(--_mega-menu-margin);
+  --_mega-menu-viewport-width: 100vw;
+  position: fixed;
+  inset: var(--_mega-menu-top) auto auto var(--_mega-menu-left);
+  margin: 0;
+  display: flex;
+  gap: calc(24 / 16 * 1rem) calc(40 / 16 * 1rem);
+  box-sizing: border-box;
+  width: var(--_mega-menu-width, max-content);
+  max-width: max(
+    0rem,
+    calc(var(--_mega-menu-viewport-width) - var(--_mega-menu-margin) * 2)
+  );
+  max-height: max(
+    0rem,
+    calc(100vh - var(--_mega-menu-top) - var(--_mega-menu-margin))
+  );
+  max-height: max(
+    0rem,
+    calc(100dvh - var(--_mega-menu-top) - var(--_mega-menu-margin))
+  );
+  overflow-x: auto;
+  border: 1px solid var(--color-neutral-solid-gray-420);
+  background-color: var(--color-neutral-white);
+  padding: calc(32 / 16 * 1rem) calc(80 / 16 * 1rem);
+  box-shadow: var(--elevation-2);
+  color: var(--color-neutral-solid-gray-800);
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.7;
+  font-family: var(--font-family-sans);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.dads-mega-menu[popover]:not(:is(:popover-open, .\:popover-open)) {
+  display: none;
+}
+
+.dads-mega-menu[popover]:defined:is(:popover-open, .\:popover-open):not(
+  [data-positioned]
+) {
+  opacity: 0;
+}
+
+.dads-mega-menu__title {
+  margin: calc(8 / 16 * 1rem) 0;
+  flex-shrink: calc(275 - 200);
+  box-sizing: border-box;
+  width: calc(275 / 16 * 1rem);
+  min-width: calc(200 / 16 * 1rem);
+  border-right: 1px solid var(--color-neutral-solid-gray-420);
+  padding-right: calc(32 / 16 * 1rem);
+}
+
+.dads-mega-menu__heading {
+  margin: 0;
+  font-weight: bold;
+  font-size: calc(28 / 16 * 1rem);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+}
+
+.dads-mega-menu__description {
+  margin: calc(8 / 16 * 1rem) 0 0;
+}
+
+.dads-mega-menu__parent-link {
+  margin: calc(32 / 16 * 1rem) 0 0;
+}
+
+.dads-mega-menu__menu {
+  flex-shrink: calc(248 - 150);
+  width: calc(248 / 16 * 1rem);
+  min-width: calc(150 / 16 * 1rem);
+}
+
+.dads-mega-menu__banner-menu {
+  flex-shrink: calc(248 - 200);
+  width: calc(248 / 16 * 1rem);
+  min-width: calc(200 / 16 * 1rem);
+}
+
+.dads-mega-menu__banner-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  row-gap: calc(8 / 16 * 1rem);
+  padding-left: 0;
+  list-style-type: none;
+  font-weight: normal;
+  font-size: calc(16 / 16 * 1rem);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.dads-mega-menu__banner,
+.dads-mega-menu__banner:any-link {
+  display: block;
+  box-sizing: border-box;
+  width: -webkit-fill-available;
+  width: -moz-available;
+  width: stretch;
+  border-radius: calc(8 / 16 * 1rem);
+  border: 0;
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+}
+
+.dads-mega-menu__banner-image {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border-radius: calc(8 / 16 * 1rem);
+}
+
+.dads-mega-menu__banner-inner {
+  display: flex;
+  align-items: center;
+  column-gap: calc(8 / 16 * 1rem);
+  padding: calc(10 / 16 * 1rem) calc(16 / 16 * 1rem);
+}
+
+.dads-mega-menu__banner-front-icon {
+  flex-shrink: 0;
+}
+
+.dads-mega-menu__banner-tail-icon {
+  display: inline-block;
+  vertical-align: -0.15em;
+}
+
+.dads-mega-menu__banner-end-icon {
+  margin-top: calc(2 / 16 * 1rem);
+  margin-right: calc(-4 / 16 * 1rem);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .dads-mega-menu__banner:hover {
+    outline: 2px solid var(--color-key-900);
+    background-color: var(--color-neutral-solid-gray-50);
+  }
+
+  .dads-mega-menu__banner:hover .dads-mega-menu__banner-label {
+    text-decoration: underline;
+    text-underline-offset: calc(3 / 16 * 1rem);
+    text-decoration-thickness: calc(1 / 16 * 1rem);
+  }
+}
+
+.dads-mega-menu__banner:focus-visible {
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+  border-radius: calc(8 / 16 * 1rem);
+  box-shadow: 0 0 0 calc(2 / 16 * 1rem) var(--color-primitive-yellow-300);
+}
