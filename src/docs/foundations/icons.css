@@ -1,0 +1,23 @@
+.dads-icon-list__scroll {
+  --scroll-shadow-padding: calc(16 / 16 * 1rem);
+  max-width: 100%;
+}
+
+.dads-icon-list__scroll:focus-visible {
+  outline: calc(4 / 16 * 1rem) solid var(--color-neutral-black);
+  outline-offset: calc(2 / 16 * 1rem);
+}
+
+.dads-icon-list .dads-table__table :is(td, th) {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.dads-icon-list .dads-table__table tbody th {
+  font-weight: normal;
+}
+
+.dads-icon-list__preview,
+.dads-icon-list__preview svg {
+  display: block;
+}
