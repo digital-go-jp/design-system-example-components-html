@@ -14,7 +14,7 @@ import stepReached from "./step-reached.html?raw";
 import stepSkipped from "./step-skipped.html?raw";
 
 const meta = {
-  title: "Components/ステップナビゲーション",
+  title: "Components/ステップ表示",
 } satisfies Meta;
 
 export default meta;

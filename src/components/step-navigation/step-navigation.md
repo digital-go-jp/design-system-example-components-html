@@ -4,7 +4,7 @@
 
 ## コンポーネントのガイドライン
 
-[ステップナビゲーション（概要）｜デジタル庁デザインシステムβ版](https://design.digital.go.jp/dads/components/step-navigation/)
+[ステップ表示（概要）｜デジタル庁デザインシステムβ版](https://design.digital.go.jp/dads/components/step-navigation/)
 
 ## ソースコード
 
@@ -34,8 +34,8 @@
 
 | 属性 | 値 | 説明 |
 | --- | --- | --- |
-| `data-orientation` | `horizontal`, `vertical` | ステップナビゲーションの向き |
-| `data-size` | `normal`, `small` | ステップナビゲーションのサイズ |
+| `data-orientation` | `horizontal`, `vertical` | ステップ表示の向き |
+| `data-size` | `normal`, `small` | ステップ表示のサイズ |
 
 ### ステップの位置属性
 
@@ -122,13 +122,13 @@
 
 ### 番号のみで使用する
 
-タイトルと説明を省略し、番号のみのステップナビゲーションにできます。
+タイトルと説明を省略し、番号のみのステップ表示にできます。
 
 [number-only.html](./number-only.html#.dads-step-navigation)
 
 ### ステップ幅をカスタマイズする（水平方向のみ）
 
-水平方向のステップナビゲーションでは、CSSカスタムプロパティでステップの幅を調整できます。
+水平方向のステップ表示では、CSSカスタムプロパティでステップの幅を調整できます。
 
 ```html
 <div class="dads-step-navigation" data-orientation="horizontal" data-size="normal" style="--_step-width: 200; --_step-min-width: 120;">
