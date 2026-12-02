@@ -3627,6 +3627,11 @@
             "selector": "body>.dads-menu-list"
           },
           {
+            "type": "example",
+            "exampleId": "with-category-title",
+            "selector": "body>.dads-menu-list"
+          },
+          {
             "type": "story",
             "entryId": "components-メニューリスト--has-children",
             "exportName": "HasChildren",
@@ -3665,6 +3670,19 @@
         },
         "playground": {
           "html": "src/components/menu-list/playground.html",
+          "dependencies": [],
+          "additionalFiles": {
+            "css": [],
+            "js": [],
+            "assets": []
+          },
+          "externalResources": {
+            "css": [],
+            "js": []
+          }
+        },
+        "with-category-title": {
+          "html": "src/components/menu-list/with-category-title.html",
           "dependencies": [],
           "additionalFiles": {
             "css": [],
