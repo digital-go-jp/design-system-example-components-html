@@ -10,40 +10,50 @@
 <link rel="stylesheet" href="../../global.css">
 <link rel="stylesheet" href="../button/button.css">
 <link rel="stylesheet" href="../file-upload/file-upload.css">
+<link rel="stylesheet" href="../form-control-label/form-control-label.css">
 <script type="module" src="../file-upload/file-upload.js"></script>
 </head>
 <body>
 
-<dads-file-upload class="dads-file-upload" max-files="5">
-  <input class="dads-file-upload__input" type="file" name="file" multiple data-js-input>
-  <div class="dads-u-visually-hidden" aria-live="polite" data-js-announcer></div>
-  <div class="dads-u-visually-hidden" aria-live="assertive" data-js-announcer-assertive></div>
-  <div class="dads-file-upload__inner">
-    <div class="dads-file-upload__button-area">
-      <button class="dads-button" data-type="outline" data-size="md" type="button" data-js-select-button>
-        ファイルを選択
-      </button>
-    </div>
-    <p class="dads-file-upload__select-summary" data-js-select-summary></p>
-    <ul class="dads-file-upload__error-messages" data-js-error-messages></ul>
-    <p class="dads-file-upload__empty-message" data-js-empty-message>ファイルが選択されていません</p>
-    <ul class="dads-file-upload__file-list" data-js-file-list hidden></ul>
-  </div>
-  <template data-js-template>
-    <li class="dads-file-upload__file-item">
-      <div class="dads-file-upload__file-marker"></div>
-      <div class="dads-file-upload__file-info" data-js-file-info>
-        <p>
-          <span class="dads-file-upload__file-name" data-slot="fileName"></span>
-          <span class="dads-file-upload__file-meta">
-            <span data-slot="fileSize"></span>（<span data-slot="fileSizeBytes"></span>バイト）
-          </span>
-        </p>
+<div class="dads-form-control-label" data-size="md">
+  <label id="file-upload-without-drop-area-label" class="dads-form-control-label__label" for="file-upload-without-drop-area-input">
+    添付ファイル
+    <span class="dads-form-control-label__requirement" data-required="false">※任意</span>
+  </label>
+  <p id="file-upload-without-drop-area-support-text" class="dads-form-control-label__support-text">5ファイルまで選択可能</p>
+  <div class="dads-form-control-label__field">
+    <dads-file-upload class="dads-file-upload" max-files="5">
+      <input id="file-upload-without-drop-area-input" class="dads-file-upload__input" type="file" name="file-upload-without-drop-area" multiple data-js-input>
+      <div class="dads-u-visually-hidden" aria-live="polite" data-js-announcer></div>
+      <div class="dads-u-visually-hidden" aria-live="assertive" data-js-announcer-assertive></div>
+      <div class="dads-file-upload__inner">
+        <div class="dads-file-upload__button-area">
+          <button id="file-upload-without-drop-area-button" class="dads-button" data-type="outline" data-size="md" type="button" aria-labelledby="file-upload-without-drop-area-label file-upload-without-drop-area-button" aria-describedby="file-upload-without-drop-area-selected-files file-upload-without-drop-area-error-messages file-upload-without-drop-area-support-text" data-js-select-button>
+            ファイルを選択
+          </button>
+        </div>
+        <p id="file-upload-without-drop-area-selected-files" class="dads-file-upload__select-summary" data-js-select-summary></p>
+        <ul id="file-upload-without-drop-area-error-messages" class="dads-file-upload__error-messages" data-js-error-messages></ul>
+        <ul class="dads-file-upload__file-list" data-js-file-list hidden></ul>
       </div>
-      <button class="dads-file-upload__remove-button dads-button" data-type="text" data-size="xs" type="button" data-js-remove-button>解除</button>
-    </li>
-  </template>
-</dads-file-upload>
+
+      <template data-js-template>
+        <li class="dads-file-upload__file-item">
+          <div class="dads-file-upload__file-marker"></div>
+          <div class="dads-file-upload__file-info" data-js-file-info>
+            <p>
+              <span class="dads-file-upload__file-name" data-slot="fileName"></span>
+              <span class="dads-file-upload__file-meta">
+                <span data-slot="fileSize"></span>（<span data-slot="fileSizeBytes"></span>バイト）
+              </span>
+            </p>
+          </div>
+          <button class="dads-file-upload__remove-button dads-button" data-type="text" data-size="xs" type="button" data-js-remove-button>解除</button>
+        </li>
+      </template>
+    </dads-file-upload>
+  </div>
+</div>
 
 </body>
 </html>

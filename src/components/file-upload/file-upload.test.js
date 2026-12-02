@@ -18,27 +18,22 @@ const fileUploadHTML = (attrs = "", inputAttrs = "multiple") => `
   <div class="dads-u-visually-hidden" aria-live="polite" data-js-announcer></div>
   <div class="dads-u-visually-hidden" aria-live="assertive" data-js-announcer-assertive></div>
   <div class="dads-file-upload__inner">
-    <div class="dads-file-upload__drop-area" data-js-drop-area>
-      <div class="dads-file-upload__button-area">
-        <button class="dads-button" type="button" data-js-select-button>ファイルを選択</button>
-        <p>または、このエリア内にドラッグ＆ドロップ</p>
+      <div class="dads-file-upload__drop-area" data-js-drop-area>
+        <div class="dads-file-upload__button-area">
+          <button class="dads-button" type="button" data-js-select-button>ファイルを選択</button>
+          <span>または、</span>
+          <span>このエリア内にドラッグ＆ドロップ</span>
+        </div>
       </div>
-      <p class="dads-file-upload__select-summary" data-js-select-summary></p>
-      <ul class="dads-file-upload__error-messages" data-js-error-messages></ul>
-      <p class="dads-file-upload__expand-drop-area">
-        <label class="dads-checkbox" data-size="md">
-          <span class="dads-checkbox__checkbox">
-            <input class="dads-checkbox__input" type="checkbox" data-js-expand-drop-area>
-          </span>
-          <span class="dads-checkbox__label">ドラッグ＆ドロップの範囲をこのブラウザウィンドウ全体に広げる</span>
-        </label>
-      </p>
-    </div>
-    <p class="dads-file-upload__empty-message" data-js-empty-message>ファイルが選択されていません</p>
+    <p class="dads-file-upload__select-summary" data-js-select-summary></p>
+    <ul class="dads-file-upload__error-messages" data-js-error-messages></ul>
     <ul class="dads-file-upload__file-list" data-js-file-list hidden></ul>
   </div>
   <div class="dads-file-upload__viewport-overlay" data-js-viewport-overlay hidden>
-    <div class="dads-file-upload__viewport-overlay-message">ドラッグ＆ドロップ</div>
+    <div class="dads-file-upload__viewport-overlay-message">
+      <span data-js-viewport-overlay-label hidden></span>
+      ドラッグ＆ドロップ
+    </div>
   </div>
   <template data-js-template>
     <li class="dads-file-upload__file-item">
@@ -117,7 +112,19 @@ const removeButtons = () => [
 ];
 const errorMessages = () => document.querySelector("[data-js-error-messages]");
 const summary = () => document.querySelector("[data-js-select-summary]");
-const emptyMessage = () => document.querySelector("[data-js-empty-message]");
+const dropArea = () => document.querySelector("[data-js-drop-area]");
+const viewportOverlay = () =>
+  document.querySelector("[data-js-viewport-overlay]");
+const viewportOverlayLabel = () =>
+  document.querySelector("[data-js-viewport-overlay-label]");
+
+const dragEvent = (type) => {
+  const event = new Event(type, { bubbles: true, cancelable: true });
+  Object.defineProperty(event, "dataTransfer", {
+    value: { types: ["Files"], dropEffect: "none", files: [] },
+  });
+  return event;
+};
 
 /** Mock ファイルを作成して addFiles で追加する */
 const addFiles = (fileInfos) => {
@@ -139,10 +146,9 @@ describe("FileUpload", () => {
   // 初期化
   // -------------------------------------------------------------------------
   describe("初期化", () => {
-    test("ファイル未選択時に空メッセージが表示される", () => {
+    test("ファイル未選択時に選択サマリーの空状態メッセージが表示される", () => {
       mount();
-      expect(emptyMessage().hidden).toBe(false);
-      expect(emptyMessage().textContent).toBe("ファイルが選択されていません");
+      expect(summary().textContent).toBe("ファイルが選択されていません");
       expect(fileList().hidden).toBe(true);
     });
 
@@ -190,6 +196,154 @@ describe("FileUpload", () => {
   });
 
   // -------------------------------------------------------------------------
+  // ドロップエリアのサイズ
+  // -------------------------------------------------------------------------
+  describe("ドロップエリアのサイズ", () => {
+    beforeEach(() => {
+      vi.useFakeTimers();
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
+    test("指定がない場合はウィンドウ全体型になる", () => {
+      mount();
+
+      document.dispatchEvent(dragEvent("dragover"));
+
+      expect(viewportOverlay().hidden).toBe(false);
+    });
+
+    test("通常型ではウィンドウにファイルをドラッグしてもオーバーレイを表示しない", () => {
+      mount({ attrs: 'data-drop-area-size="normal"' });
+
+      document.dispatchEvent(dragEvent("dragover"));
+
+      expect(viewportOverlay().hidden).toBe(true);
+    });
+
+    test("ウィンドウ全体型ではウィンドウにファイルをドラッグするとオーバーレイを表示する", () => {
+      mount({ attrs: 'data-drop-area-size="viewport"' });
+
+      document.dispatchEvent(dragEvent("dragover"));
+
+      expect(viewportOverlay().hidden).toBe(false);
+    });
+
+    test("ウィンドウ全体型ではオーバーレイ表示時にドロップ可能と読み上げる", () => {
+      mount({ attrs: 'data-drop-area-size="viewport"' });
+
+      document.dispatchEvent(dragEvent("dragover"));
+      vi.advanceTimersByTime(100);
+
+      expect(
+        document.querySelector("[data-js-announcer-assertive]").textContent,
+      ).toBe("ここにドロップできます。");
+    });
+
+    test("通常型ではドロップエリアに入ったときにドロップ可能と読み上げる", () => {
+      mount({ attrs: 'data-drop-area-size="normal"' });
+
+      dropArea().dispatchEvent(dragEvent("dragenter"));
+      vi.advanceTimersByTime(100);
+
+      expect(
+        document.querySelector("[data-js-announcer-assertive]").textContent,
+      ).toBe("ここにドロップできます。");
+    });
+
+    test("オーバーレイ上でdragoverが続いても読み上げを再開始しない", () => {
+      mount({ attrs: 'data-drop-area-size="viewport"' });
+
+      document.dispatchEvent(dragEvent("dragover"));
+      vi.advanceTimersByTime(100);
+      viewportOverlay().dispatchEvent(dragEvent("dragover"));
+
+      expect(
+        document.querySelector("[data-js-announcer-assertive]").textContent,
+      ).toBe("ここにドロップできます。");
+    });
+
+    test("ドロップエリアがビューポート外ではオーバーレイを表示しない", () => {
+      mount({ attrs: 'data-drop-area-size="viewport"' });
+      vi.spyOn(dropArea(), "getBoundingClientRect").mockReturnValue({
+        top: window.innerHeight,
+        right: 100,
+        bottom: window.innerHeight + 100,
+        left: 0,
+      });
+
+      document.dispatchEvent(dragEvent("dragover"));
+
+      expect(viewportOverlay().hidden).toBe(true);
+    });
+
+    test("ドロップエリアが非表示ではオーバーレイを表示しない", () => {
+      mount({ attrs: 'data-drop-area-size="viewport"' });
+      vi.spyOn(dropArea(), "checkVisibility").mockReturnValue(false);
+
+      document.dispatchEvent(dragEvent("dragover"));
+
+      expect(viewportOverlay().hidden).toBe(true);
+    });
+
+    test("対応するフォームラベルを必須・任意表示なしでオーバーレイに表示する", () => {
+      document.body.innerHTML = `
+        <label for="file-upload-input">添付ファイル<span class="dads-form-control-label__requirement">※任意</span></label>
+        ${fileUploadHTML('data-drop-area-size="viewport"', 'id="file-upload-input" multiple')}
+      `;
+
+      expect(viewportOverlayLabel().textContent).toBe("添付ファイル");
+      expect(viewportOverlayLabel().hidden).toBe(false);
+    });
+
+    test("ドロップエリア上でdragoverが400ms発生しない場合はドラッグ状態を解除する", () => {
+      mount();
+      dropArea().dispatchEvent(dragEvent("dragenter"));
+      dropArea().dispatchEvent(dragEvent("dragover"));
+
+      vi.advanceTimersByTime(400);
+
+      expect(dropArea().hasAttribute("data-dragover")).toBe(false);
+    });
+
+    test("オーバーレイ上でdragoverが400ms発生しない場合は表示を解除する", () => {
+      mount({ attrs: 'data-drop-area-size="viewport"' });
+      document.dispatchEvent(dragEvent("dragover"));
+      viewportOverlay().dispatchEvent(dragEvent("dragover"));
+
+      vi.advanceTimersByTime(400);
+
+      expect(viewportOverlay().hidden).toBe(true);
+    });
+
+    test("オーバーレイからドラッグが離れるとドロップエリア外と読み上げる", () => {
+      mount({ attrs: 'data-drop-area-size="viewport"' });
+      document.dispatchEvent(dragEvent("dragover"));
+      vi.advanceTimersByTime(400);
+      vi.advanceTimersByTime(100);
+
+      expect(viewportOverlay().hidden).toBe(true);
+      expect(
+        document.querySelector("[data-js-announcer-assertive]").textContent,
+      ).toBe("ドロップエリア外。");
+    });
+
+    test("オーバーレイにファイルをドロップしたときはドロップエリア外と読み上げない", () => {
+      mount({ attrs: 'data-drop-area-size="viewport"' });
+      document.dispatchEvent(dragEvent("dragover"));
+      viewportOverlay().dispatchEvent(dragEvent("drop"));
+      vi.advanceTimersByTime(500);
+
+      expect(viewportOverlay().hidden).toBe(true);
+      expect(
+        document.querySelector("[data-js-announcer-assertive]").textContent,
+      ).not.toBe("ドロップエリア外。");
+    });
+  });
+
+  // -------------------------------------------------------------------------
   // ファイル追加
   // -------------------------------------------------------------------------
   describe("ファイル追加", () => {
@@ -198,7 +352,6 @@ describe("FileUpload", () => {
       addFiles([{ name: "photo.png", size: 1024, type: "image/png" }]);
 
       expect(fileList().hidden).toBe(false);
-      expect(emptyMessage().hidden).toBe(true);
       expect(fileItems()).toHaveLength(1);
       expect(
         fileItems()[0].querySelector('[data-slot="fileName"]').textContent,
@@ -254,12 +407,12 @@ describe("FileUpload", () => {
       expect(summary().textContent).toContain("3,145,728バイト");
     });
 
-    test("ファイルゼロ件の時はサマリーが空になる", () => {
+    test("ファイルゼロ件の時はサマリーに空状態メッセージが表示される", () => {
       mount();
       addFiles([{ name: "file.png", size: 1024, type: "image/png" }]);
       removeButtons()[0].click();
 
-      expect(summary().textContent).toBe("");
+      expect(summary().textContent).toBe("ファイルが選択されていません");
     });
   });
 
@@ -324,12 +477,12 @@ describe("FileUpload", () => {
       expect(fileUpload().files[0].name).toBe("file2.jpg");
     });
 
-    test("全ファイル削除で空メッセージが再表示される", () => {
+    test("全ファイル削除で選択サマリーの空状態メッセージが再表示される", () => {
       mount();
       addFiles([{ name: "file.png", size: 1024, type: "image/png" }]);
       removeButtons()[0].click();
 
-      expect(emptyMessage().hidden).toBe(false);
+      expect(summary().textContent).toBe("ファイルが選択されていません");
       expect(fileList().hidden).toBe(true);
       expect(fileUpload().files).toHaveLength(0);
     });
@@ -620,6 +773,34 @@ describe("FileUpload", () => {
 
       // max-files + max-total-size の2つ
       expect(fileUpload().errors.length).toBeGreaterThanOrEqual(2);
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // エラー表示
+  // -------------------------------------------------------------------------
+  describe("エラー表示", () => {
+    test("エラー時もドロップエリアと選択ボタンのボーダー色は変わらない", () => {
+      mount({ attrs: 'max-files="1"' });
+      const selectButton = document.querySelector("[data-js-select-button]");
+      const initialDropAreaBorderColor = getComputedStyle(
+        dropArea(),
+      ).borderColor;
+      const initialSelectButtonBorderColor =
+        getComputedStyle(selectButton).borderColor;
+
+      addFiles([
+        { name: "file1.png", size: 1024, type: "image/png" },
+        { name: "file2.png", size: 1024, type: "image/png" },
+      ]);
+
+      expect(fileUpload().getAttribute("data-has-error")).toBe("true");
+      expect(getComputedStyle(dropArea()).borderColor).toBe(
+        initialDropAreaBorderColor,
+      );
+      expect(getComputedStyle(selectButton).borderColor).toBe(
+        initialSelectButtonBorderColor,
+      );
     });
   });
 

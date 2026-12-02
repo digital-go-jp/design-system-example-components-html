@@ -2039,7 +2039,7 @@
           {
             "type": "example",
             "exampleId": "playground",
-            "selector": ".dads-file-upload"
+            "selector": ".dads-form-control-label"
           },
           {
             "type": "storybook",
@@ -2047,8 +2047,8 @@
           },
           {
             "type": "example",
-            "exampleId": "with-form-control-label",
-            "selector": ".dads-form-control-label"
+            "exampleId": "non-expanding-drop-area",
+            "selector": ".dads-file-upload"
           },
           {
             "type": "example",
@@ -2057,21 +2057,50 @@
           },
           {
             "type": "example",
-            "exampleId": "with-existing-files",
+            "exampleId": "multiple-files-selected",
             "selector": ".dads-file-upload"
           },
           {
             "type": "example",
-            "exampleId": "with-error",
+            "exampleId": "file-error",
             "selector": ".dads-file-upload"
           }
         ]
       },
       "examples": {
-        "non-expandable": {
-          "html": "src/components/file-upload/non-expandable.html",
+        "file-error": {
+          "html": "src/components/file-upload/file-error.html",
           "dependencies": [
-            "checkbox",
+            "form-control-label"
+          ],
+          "additionalFiles": {
+            "css": [],
+            "js": [],
+            "assets": []
+          },
+          "externalResources": {
+            "css": [],
+            "js": []
+          }
+        },
+        "multiple-files-selected": {
+          "html": "src/components/file-upload/multiple-files-selected.html",
+          "dependencies": [
+            "form-control-label"
+          ],
+          "additionalFiles": {
+            "css": [],
+            "js": [],
+            "assets": []
+          },
+          "externalResources": {
+            "css": [],
+            "js": []
+          }
+        },
+        "non-expanding-drop-area": {
+          "html": "src/components/file-upload/non-expanding-drop-area.html",
+          "dependencies": [
             "form-control-label"
           ],
           "additionalFiles": {
@@ -2087,7 +2116,6 @@
         "playground": {
           "html": "src/components/file-upload/playground.html",
           "dependencies": [
-            "checkbox",
             "form-control-label"
           ],
           "additionalFiles": {
@@ -2100,57 +2128,9 @@
             "js": []
           }
         },
-        "single-file": {
-          "html": "src/components/file-upload/single-file.html",
+        "single-file-selected": {
+          "html": "src/components/file-upload/single-file-selected.html",
           "dependencies": [
-            "checkbox"
-          ],
-          "additionalFiles": {
-            "css": [],
-            "js": [],
-            "assets": []
-          },
-          "externalResources": {
-            "css": [],
-            "js": []
-          }
-        },
-        "with-error": {
-          "html": "src/components/file-upload/with-error.html",
-          "dependencies": [
-            "checkbox",
-            "form-control-label"
-          ],
-          "additionalFiles": {
-            "css": [],
-            "js": [],
-            "assets": []
-          },
-          "externalResources": {
-            "css": [],
-            "js": []
-          }
-        },
-        "with-existing-files": {
-          "html": "src/components/file-upload/with-existing-files.html",
-          "dependencies": [
-            "checkbox",
-            "form-control-label"
-          ],
-          "additionalFiles": {
-            "css": [],
-            "js": [],
-            "assets": []
-          },
-          "externalResources": {
-            "css": [],
-            "js": []
-          }
-        },
-        "with-form-control-label": {
-          "html": "src/components/file-upload/with-form-control-label.html",
-          "dependencies": [
-            "checkbox",
             "form-control-label"
           ],
           "additionalFiles": {
@@ -2165,7 +2145,9 @@
         },
         "without-drop-area": {
           "html": "src/components/file-upload/without-drop-area.html",
-          "dependencies": [],
+          "dependencies": [
+            "form-control-label"
+          ],
           "additionalFiles": {
             "css": [],
             "js": [],
@@ -2191,14 +2173,14 @@
             "exportName": "Playground"
           },
           {
-            "id": "components-ファイルアップロード／ドロップエリア--with-form-control-label",
-            "name": "With Form Control Label",
-            "exportName": "WithFormControlLabel"
+            "id": "components-ファイルアップロード／ドロップエリア--multiple-files-selected",
+            "name": "Multiple Files Selected",
+            "exportName": "MultipleFilesSelected"
           },
           {
-            "id": "components-ファイルアップロード／ドロップエリア--with-existing-files",
-            "name": "With Existing Files",
-            "exportName": "WithExistingFiles"
+            "id": "components-ファイルアップロード／ドロップエリア--non-expanding-drop-area",
+            "name": "Non Expanding Drop Area",
+            "exportName": "NonExpandingDropArea"
           },
           {
             "id": "components-ファイルアップロード／ドロップエリア--without-drop-area",
@@ -2206,19 +2188,14 @@
             "exportName": "WithoutDropArea"
           },
           {
-            "id": "components-ファイルアップロード／ドロップエリア--non-expandable",
-            "name": "Non Expandable",
-            "exportName": "NonExpandable"
+            "id": "components-ファイルアップロード／ドロップエリア--single-file-selected",
+            "name": "Single File Selected",
+            "exportName": "SingleFileSelected"
           },
           {
-            "id": "components-ファイルアップロード／ドロップエリア--single-file",
-            "name": "Single File",
-            "exportName": "SingleFile"
-          },
-          {
-            "id": "components-ファイルアップロード／ドロップエリア--with-error",
-            "name": "With Error",
-            "exportName": "WithError"
+            "id": "components-ファイルアップロード／ドロップエリア--file-error",
+            "name": "File Error",
+            "exportName": "FileError"
           }
         ]
       }
