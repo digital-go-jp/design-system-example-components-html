@@ -25,7 +25,7 @@
 }
 
 .dads-file-upload:not(:defined) .dads-file-upload__drop-area,
-.dads-file-upload:not(:defined) .dads-file-upload__empty-message,
+.dads-file-upload:not(:defined) .dads-file-upload__select-summary,
 .dads-file-upload:not(:defined) .dads-file-upload__remove-button {
   display: none;
 }
@@ -37,10 +37,6 @@
   padding: calc(32 / 16 * 1rem);
 }
 
-.dads-file-upload[data-has-error="true"] .dads-file-upload__drop-area {
-  border-color: var(--color-semantic-error-1);
-}
-
 .dads-file-upload__drop-area[data-dragover="true"] {
   outline: 4px solid var(--color-semantic-success-1);
   outline-offset: -4px;
@@ -48,14 +44,15 @@
 }
 
 .dads-file-upload__button-area {
+  margin: 0;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: calc(8 / 16 * 1rem) calc(16 / 16 * 1rem);
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: calc(12 / 16 * 1rem);
 }
 
-.dads-file-upload__button-area .dads-button {
-  flex-shrink: 0;
+.dads-file-upload__drop-area .dads-button {
+  margin-bottom: calc(8 / 16 * 1rem);
 }
 
 .dads-file-upload__drop-area[data-dragover="true"] .dads-button,
@@ -65,23 +62,8 @@
   text-decoration: underline;
 }
 
-.dads-file-upload[data-has-error="true"] .dads-button[data-type="outline"] {
-  border-color: var(--color-semantic-error-1);
-}
-
-.dads-file-upload__button-area p {
-  margin: 0;
-  width: 0;
-  flex-grow: 1;
-  min-width: 12em;
-}
-
 .dads-file-upload__select-summary {
-  margin: calc(8 / 16 * 1rem) 0 0;
-}
-
-.dads-file-upload__select-summary:empty {
-  margin-top: 0;
+  margin: calc(16 / 16 * 1rem) 0 0;
 }
 
 .dads-file-upload__error-messages {
@@ -90,24 +72,8 @@
   list-style-type: none;
 }
 
-.dads-file-upload__error-messages:empty {
-  margin-top: 0;
-}
-
 .dads-file-upload__error-messages > li {
   color: var(--color-semantic-error-1);
-}
-
-.dads-file-upload__drop-area .dads-file-upload__error-messages > li {
-  color: var(--color-semantic-error-2);
-}
-
-.dads-file-upload__expand-drop-area {
-  margin: calc(48 / 16 * 1rem) 0 calc(-16 / 16 * 1rem) calc(-4 / 16 * 1rem);
-}
-
-.dads-file-upload__empty-message {
-  margin: calc(16 / 16 * 1rem) 0 0;
 }
 
 .dads-file-upload__file-list {
@@ -234,4 +200,10 @@
 
 .dads-file-upload__viewport-overlay-message span {
   display: inline-block;
+}
+
+.dads-file-upload__viewport-overlay-label {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 85%;
 }

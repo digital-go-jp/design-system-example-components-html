@@ -9,7 +9,7 @@
 <details>
 <summary>HTML</summary>
 
-[playground.html](./playground.html#.dads-file-upload)
+[playground.html](./playground.html#.dads-form-control-label)
 
 </details>
 
@@ -36,13 +36,6 @@
 
 </details>
 
-<details>
-<summary>checkbox.css</summary>
-
-[checkbox.css](../checkbox/checkbox.css)
-
-</details>
-
 ## 仕様
 
 ### バリエーション
@@ -52,6 +45,7 @@
 | `max-files` | 数値 | 選択可能なファイル数の上限 |
 | `max-file-size` | サイズ文字列（例：`5MB`） | 1ファイルあたりのサイズ上限 |
 | `max-total-size` | サイズ文字列（例：`10MB`） | 全ファイルの合計サイズ上限 |
+| `data-drop-area-size` | `viewport`（デフォルト）, `normal` | ドラッグ＆ドロップ可能な範囲の表示方法 |
 
 サイズの単位は `B`, `KB`, `MB`, `GB` が使用できます。
 
@@ -59,7 +53,7 @@
 
 - **ファイル選択**: ボタンクリックまたはドラッグ＆ドロップでファイルを選択
 - **バリデーション**: ファイル数、ファイルサイズ、ファイル形式のクライアントサイド検証。エラーがあるファイルは一覧内で個別にハイライト表示される
-- **ドロップエリア拡張**: チェックボックスでブラウザウィンドウ全体をドロップエリアに拡張可能
+- **ドロップエリア拡張**: ドロップ容易性のため、ブラウザウィンドウ全体をドロップエリアに拡張（オプトアウト可）
 - **スクリーンリーダー対応**: ドラッグ＆ドロップ時のライブリージョンによる読み上げ
 
 ## 使い方
@@ -71,7 +65,6 @@
 - **CSS**
   - `file-upload.css`
   - `button.css`
-  - `checkbox.css`（ドロップエリア拡張機能を使用する場合）
 - **JavaScript**
   - `file-upload.js`
 
@@ -81,7 +74,17 @@
 
 [フォームコントロールラベル](?path=/docs/components-フォームコントロールラベル--docs)と組み合わせて使用してください。ラベル、サポートテキスト、コントロールを適切に関連付けることで、アクセシビリティが向上します。
 
-[with-form-control-label.html](./with-form-control-label.html#.dads-form-control-label)
+### ドロップエリアのサイズを選ぶ
+
+#### ブラウザウィンドウ全体に広げる
+
+画面内にファイルアップロードが1つだけの場合は、属性を指定せずブラウザウィンドウ全体をドロップエリアとして使用してください。
+
+#### コンポーネント内のドロップエリアを使用する
+
+画面内に複数のファイルアップロードがある場合など、ブラウザウィンドウ全体をドロップエリアにしないときは、`data-drop-area-size="normal"`を指定します。コンポーネント内のエリアにのみドロップできます。
+
+[non-expanding-drop-area.html](./non-expanding-drop-area.html#.dads-file-upload)
 
 ### ドロップエリアなしで使用する
 
@@ -97,13 +100,13 @@
 
 サーバー側で受け取り済みのファイルを`.dads-file-upload__file-list`要素内に事前に描画しておくことで、初期表示状態からファイルが選択済みであるように見せられます。各リスト項目には`<input type="hidden">`要素でファイルの識別IDを含めてください。
 
-[with-existing-files.html](./with-existing-files.html#.dads-file-upload)
+[multiple-files-selected.html](./multiple-files-selected.html#.dads-file-upload)
 
 ### エラーのあるファイルを表示する
 
 ファイルにエラーがある場合、コンポーネントはリスト項目に`data-error="true"`属性を付与し、エラーメッセージを`[data-js-file-info]`要素内に追加します。この状態は通常、ファイル選択時のクライアントサイド検証によって動的に発生しますが、サーバーサイドで検証エラーのあるファイルを引き継ぐ場合などにも、あらかじめ同じマークアップで描画できます。
 
-[with-error.html](./with-error.html#.dads-file-upload)
+[file-error.html](./file-error.html#.dads-file-upload)
 
 ### 複数ステップフォームでの使い方
 
