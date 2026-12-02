@@ -20,6 +20,11 @@ const preview: Preview = {
       components: {
         a: Link,
       },
+      toc: {
+        headingSelector: "h2, h3:not(#stories + div h3)",
+        ignoreSelector: ".docs-story :is(h1, h2, h3, h4, h5, h6)",
+        title: "目次",
+      },
     },
 
     a11y: {
@@ -70,6 +75,7 @@ const preview: Preview = {
             "ページナビゲーション",
             "ボタン",
             "見出し",
+            "メガメニュー",
             "メニューリスト",
             "メニューリストボックス",
             "モーダルダイアログ",

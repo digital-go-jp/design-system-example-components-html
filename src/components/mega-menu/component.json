@@ -1,0 +1,9 @@
+{
+  "$schema": "../component.schema.json",
+  "name": "メガメニュー",
+  "files": {
+    "css": ["mega-menu.css"],
+    "js": ["mega-menu.js"]
+  },
+  "dependencies": ["horizontal-menu", "link", "menu-list"]
+}

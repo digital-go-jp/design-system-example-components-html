@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.4",
+    "@oddbird/popover-polyfill": "^0.7.2",
     "@playwright/test": "^1.64.1",
     "@storybook/addon-a11y": "10.6.5",
     "@storybook/addon-docs": "10.6.5",
