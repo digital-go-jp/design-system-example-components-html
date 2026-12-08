@@ -36,31 +36,25 @@
 }
 
 .dads-switch-on-off__track {
-  position: relative;
   display: block;
-  box-sizing: border-box;
   width: calc(56 / 16 * 1rem);
+  height: calc(36 / 16 * 1rem);
   border-radius: calc(9999 / 16 * 1rem);
-  border: 2px solid var(--switch-on-off-track-border-color);
-  background-color: var(--switch-on-off-track-bg-color);
   box-shadow: var(--switch-on-off-track-shadow);
-  padding: calc(4 / 16 * 1rem);
+}
+
+.dads-switch-on-off__rail {
+  fill: var(--switch-on-off-track-bg-color);
+  stroke: var(--switch-on-off-track-border-color);
 }
 
 .dads-switch-on-off__thumb {
-  display: block;
-  width: calc(24 / 16 * 1rem);
-  height: calc(24 / 16 * 1rem);
-  border-radius: 50%;
-  background-color: var(--switch-on-off-thumb-color);
+  color: var(--switch-on-off-thumb-color);
 }
 
 .dads-switch-on-off__icon {
   display: none;
-  width: calc(24 / 16 * 1rem);
-  height: calc(24 / 16 * 1rem);
-  flex-shrink: 0;
-  color: var(--color-neutral-white);
+  fill: var(--color-neutral-white);
 }
 
 /* Checked */
@@ -72,7 +66,7 @@
 }
 
 .dads-switch-on-off__button[aria-checked="true"] .dads-switch-on-off__thumb {
-  margin-left: auto;
+  transform: translateX(calc(20 / 56 * 100%));
 }
 
 .dads-switch-on-off__button[aria-checked="true"] .dads-switch-on-off__icon {
@@ -113,33 +107,39 @@
 /* Forced colors */
 
 @media (forced-colors: active) {
-  .dads-switch-on-off__track {
-    border-color: ButtonText;
+  .dads-switch-on-off__rail,
+  .dads-switch-on-off__thumb {
+    forced-color-adjust: none;
+  }
+
+  .dads-switch-on-off__rail {
+    fill: Canvas;
+    stroke: ButtonText;
   }
 
   .dads-switch-on-off__thumb {
-    background-color: ButtonText;
+    color: ButtonText;
   }
 
   .dads-switch-on-off__icon {
-    color: Canvas;
+    fill: Canvas;
   }
 
-  .dads-switch-on-off__button[aria-checked="true"] .dads-switch-on-off__track {
-    border-color: Highlight;
+  .dads-switch-on-off__button[aria-checked="true"] .dads-switch-on-off__rail {
+    stroke: Highlight;
   }
 
   .dads-switch-on-off__button[aria-checked="true"] .dads-switch-on-off__thumb {
-    background-color: Highlight;
+    color: Highlight;
   }
 
   .dads-switch-on-off__button:is(:disabled, [aria-disabled="true"])
-    .dads-switch-on-off__track {
-    border-color: GrayText;
+    .dads-switch-on-off__rail {
+    stroke: GrayText;
   }
 
   .dads-switch-on-off__button:is(:disabled, [aria-disabled="true"])
     .dads-switch-on-off__thumb {
-    background-color: GrayText;
+    color: GrayText;
   }
 }

@@ -13,11 +13,7 @@ afterEach(() => {
 
 const switchOnOffHTML = (extraAttrs = "") => `
 <dads-switch-on-off class="dads-switch-on-off">
-  <button id="switch" type="button" role="switch" aria-checked="false" data-js-toggle ${extraAttrs}>
-    <span class="dads-switch-on-off__track" aria-hidden="true">
-      <span class="dads-switch-on-off__thumb"></span>
-    </span>
-  </button>
+  <button id="switch" type="button" role="switch" aria-label="スイッチ" aria-checked="false" data-js-toggle ${extraAttrs}></button>
 </dads-switch-on-off>`;
 
 const mountSwitchOnOff = (extraAttrs = "") => {
