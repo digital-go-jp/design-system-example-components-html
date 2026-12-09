@@ -20,7 +20,7 @@
   --_number-size: calc(32 / 16 * 1rem);
   --_number-margin: calc(3 / 16 * 1rem);
   --_outline-width: calc(1 / 16 * 1rem);
-  --_title-margin: calc(16 / 16 * 1rem);
+  --_title-margin: calc(20 / 16 * 1rem);
   --_description-margin: calc(4 / 16 * 1rem);
 }
 
@@ -229,16 +229,22 @@
 
 .dads-step-navigation__state-label {
   position: absolute;
-  inset: calc(100% + calc(8 / 16 * 1rem)) -100% 0;
+  inset: calc(100% + calc(6 / 16 * 1rem)) -100% 0;
   margin: 0 auto;
   width: 4em;
   height: 1.2em;
   background-color: var(--color-neutral-white);
   font-weight: normal;
-  font-size: calc(14 / 16 * 1rem);
+  font-size: calc(16 / 16 * 1rem);
   line-height: 1.2;
   letter-spacing: 0;
   text-align: center;
+}
+
+.dads-step-navigation[data-size="small"]
+  .dads-step-navigation__state-label {
+    inset: calc(100% + calc(4 / 16 * 1rem)) -100% 0;
+    line-height: 1;
 }
 
 .dads-step-navigation__title {
@@ -253,8 +259,8 @@
 .dads-step-navigation[data-size="small"] .dads-step-navigation__title {
   font-weight: bold;
   font-size: calc(16 / 16 * 1rem);
-  line-height: 1.7;
-  letter-spacing: 0.02em;
+  line-height: 1.3;
+  letter-spacing: 0;
 }
 
 .dads-step-navigation__description {
