@@ -4,6 +4,7 @@
   --button-active-color: var(--color-key-1200);
   --button-outline-hover-bg-color: var(--color-key-200);
   --button-outline-active-bg-color: var(--color-key-300);
+  --_button-border-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -26,7 +27,8 @@
 }
 
 .dads-button[data-type="solid-fill"] {
-  border: 4px double transparent;
+  --_button-border-width: 4px;
+  border: var(--_button-border-width) double transparent;
   background-color: var(--button-color);
   color: var(--color-neutral-white);
 }
@@ -66,7 +68,8 @@
 }
 
 .dads-button[data-type="outline"] {
-  border: 1px solid currentcolor;
+  --_button-border-width: 1px;
+  border: var(--_button-border-width) solid currentcolor;
   background-color: var(--color-neutral-white);
   color: var(--button-color);
 }
@@ -153,14 +156,16 @@
   min-width: calc(136 / 16 * 1rem);
   min-height: calc(56 / 16 * 1rem);
   border-radius: calc(8 / 16 * 1rem);
-  padding: calc(12 / 16 * 1rem) calc(16 / 16 * 1rem);
+  padding: calc(12 / 16 * 1rem)
+    calc(16 / 16 * 1rem - var(--_button-border-width));
 }
 
 .dads-button[data-size="md"] {
   min-width: calc(96 / 16 * 1rem);
   min-height: calc(48 / 16 * 1rem);
   border-radius: calc(8 / 16 * 1rem);
-  padding: calc(8 / 16 * 1rem) calc(16 / 16 * 1rem);
+  padding: calc(8 / 16 * 1rem)
+    calc(16 / 16 * 1rem - var(--_button-border-width));
 }
 
 .dads-button[data-size="sm"] {
@@ -168,7 +173,8 @@
   min-width: calc(80 / 16 * 1rem);
   min-height: calc(36 / 16 * 1rem);
   border-radius: calc(6 / 16 * 1rem);
-  padding: calc(2 / 16 * 1rem) calc(12 / 16 * 1rem);
+  padding: calc(2 / 16 * 1rem)
+    calc(12 / 16 * 1rem - var(--_button-border-width));
 }
 
 .dads-button[data-size="sm"]::after {
@@ -184,8 +190,8 @@
   min-width: calc(72 / 16 * 1rem);
   min-height: calc(28 / 16 * 1rem);
   border-radius: calc(4 / 16 * 1rem);
-  padding: calc(2 / 16 * 1rem) calc(8 / 16 * 1rem);
-  font-size: calc(14 / 16 * 1rem);
+  padding: calc(2 / 16 * 1rem) calc(8 / 16 * 1rem - var(--_button-border-width));
+  font-size: calc(16 / 16 * 1rem);
 }
 
 .dads-button[data-size="xs"]::after {

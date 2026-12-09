@@ -21,18 +21,20 @@
     </svg>
   </button>
   <div class="dads-menu-list-box__popup" hidden>
-    <ul id="menu-popup" class="dads-menu-list" role="menu" aria-labelledby="menu-opener">
-      <li role="presentation">
-        <button class="dads-menu-list__item" type="button" data-type="box" data-size="regular" role="menuitem">
-          <svg class="dads-menu-list__front-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentcolor" aria-hidden="true">
-            <!-- アイコンのpath -->
-          </svg>
-          <span class="dads-menu-list__label">
-            メニュー項目
-          </span>
-        </button>
-      </li>
-    </ul>
+    <div class="dads-menu-list">
+      <ul id="menu-popup" class="dads-menu-list__list" role="menu" aria-labelledby="menu-opener">
+        <li role="presentation">
+          <button class="dads-menu-list__item" type="button" data-type="box" data-size="regular" role="menuitem">
+            <svg class="dads-menu-list__front-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentcolor" aria-hidden="true">
+              <!-- アイコンのpath -->
+            </svg>
+            <span class="dads-menu-list__label">
+              メニュー項目
+            </span>
+          </button>
+        </li>
+      </ul>
+    </div>
   </div>
 </dads-menu-list-box>
 ```

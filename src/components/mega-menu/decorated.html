@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通常｜メガメニュー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../global.css">
+<link rel="stylesheet" href="../horizontal-menu/horizontal-menu.css">
+<link rel="stylesheet" href="../link/link.css">
+<link rel="stylesheet" href="mega-menu.css">
+<link rel="stylesheet" href="../menu-list/menu-list.css">
+<script src="https://unpkg.com/@oddbird/popover-polyfill@0.7.2/dist/popover.iife.min.js" integrity="sha384-UPHfXALc8wzafTEFaV7seMkXIskgNyALkTVHp9oDGKZNWowhLJX5KLXlbcePh6IC" crossorigin="anonymous"></script>
+<script type="module" src="mega-menu.js"></script>
+</head>
+<body>
+
+<nav class="horizontal-menu-container" aria-label="メインメニュー">
+  <ul class="dads-horizontal-menu" data-js-mega-menu-navigation>
+    <li class="dads-horizontal-menu__item">
+      <button class="dads-horizontal-menu__item-inner" type="button" popovertarget="horizontal-menu-mega-menu">
+        <span class="dads-horizontal-menu__label">メニュー1</span>
+        <svg class="dads-horizontal-menu__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 17L3 8L4 7L12 15L20 7L21 8L12 17Z" fill="currentcolor"/>
+        </svg>
+      </button>
+      <dads-mega-menu id="horizontal-menu-mega-menu" class="dads-mega-menu" popover="auto">
+        <div class="dads-mega-menu__title">
+          <h2 class="dads-mega-menu__heading"><a class="dads-link" href="#">メニュー1</a></h2>
+          <p class="dads-mega-menu__description">サブタイトルは<br>ここに記入します</p>
+        </div>
+        <div class="dads-mega-menu__menu">
+          <div class="dads-menu-list">
+            <h3 class="dads-menu-list__title" data-size="regular">
+              <span class="dads-menu-list__label">
+                カテゴリータイトル
+              </span>
+            </h3>
+            <ul class="dads-menu-list__list">
+              <li>
+                <a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular">
+                  <span class="dads-menu-list__label">メニューアイテム</span>
+                </a>
+              </li>
+              <li>
+                <a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular">
+                  <span class="dads-menu-list__label">メニューアイテム</span>
+                </a>
+              </li>
+              <li>
+                <a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular">
+                  <span class="dads-menu-list__label">メニューアイテム</span>
+                </a>
+              </li>
+              <li>
+                <a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular">
+                  <span class="dads-menu-list__label">メニューアイテム</span>
+                </a>
+              </li>
+              <li>
+                <a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular">
+                  <span class="dads-menu-list__label">メニューアイテム</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="dads-mega-menu__menu">
+          <div class="dads-menu-list">
+            <h3 class="dads-menu-list__title" data-size="regular">
+              <span class="dads-menu-list__label">
+                カテゴリータイトル
+              </span>
+            </h3>
+            <ul class="dads-menu-list__list">
+              <li>
+                <a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular">
+                  <span class="dads-menu-list__label">メニューアイテム</span>
+                </a>
+              </li>
+              <li>
+                <a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular">
+                  <span class="dads-menu-list__label">メニューアイテム</span>
+                </a>
+              </li>
+              <li>
+                <a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular">
+                  <span class="dads-menu-list__label">メニューアイテム</span>
+                </a>
+              </li>
+              <li>
+                <a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular">
+                  <span class="dads-menu-list__label">メニューアイテム</span>
+                </a>
+              </li>
+              <li>
+                <a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular">
+                  <span class="dads-menu-list__label">メニューアイテム</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </dads-mega-menu>
+    </li>
+    <li class="dads-horizontal-menu__item">
+      <button class="dads-horizontal-menu__item-inner" type="button" popovertarget="horizontal-menu-mega-menu-2">
+        <span class="dads-horizontal-menu__label">メニュー2</span>
+        <svg class="dads-horizontal-menu__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 17L3 8L4 7L12 15L20 7L21 8L12 17Z" fill="currentcolor"/>
+        </svg>
+      </button>
+      <dads-mega-menu id="horizontal-menu-mega-menu-2" class="dads-mega-menu" popover="auto">
+        <div class="dads-mega-menu__title">
+          <h2 class="dads-mega-menu__heading"><a class="dads-link" href="#">メニュー2</a></h2>
+          <p class="dads-mega-menu__description">サブタイトルは<br>ここに記入します</p>
+        </div>
+        <div class="dads-mega-menu__menu">
+          <div class="dads-menu-list">
+            <h3 class="dads-menu-list__title" data-size="regular">
+              <span class="dads-menu-list__label">カテゴリータイトル</span>
+            </h3>
+            <ul class="dads-menu-list__list">
+              <li>
+                <a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular">
+                  <span class="dads-menu-list__label">メニューアイテム</span>
+                </a>
+              </li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="dads-mega-menu__menu">
+          <div class="dads-menu-list">
+            <h3 class="dads-menu-list__title" data-size="regular"><span class="dads-menu-list__label">カテゴリータイトル</span></h3>
+            <ul class="dads-menu-list__list">
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </dads-mega-menu>
+    </li>
+    <li class="dads-horizontal-menu__item">
+      <button class="dads-horizontal-menu__item-inner" type="button" popovertarget="horizontal-menu-mega-menu-3">
+        <span class="dads-horizontal-menu__label">メニュー3</span>
+        <svg class="dads-horizontal-menu__chevron" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17L3 8L4 7L12 15L20 7L21 8L12 17Z" fill="currentcolor"/></svg>
+      </button>
+      <dads-mega-menu id="horizontal-menu-mega-menu-3" class="dads-mega-menu" popover="auto">
+        <div class="dads-mega-menu__title">
+          <h2 class="dads-mega-menu__heading"><a class="dads-link" href="#">メニュー3</a></h2>
+          <p class="dads-mega-menu__description">サブタイトルは<br>ここに記入します</p>
+        </div>
+        <div class="dads-mega-menu__menu">
+          <div class="dads-menu-list">
+            <h3 class="dads-menu-list__title" data-size="regular"><span class="dads-menu-list__label">カテゴリータイトル</span></h3>
+            <ul class="dads-menu-list__list">
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="dads-mega-menu__menu">
+          <div class="dads-menu-list">
+            <h3 class="dads-menu-list__title" data-size="regular"><span class="dads-menu-list__label">カテゴリータイトル</span></h3>
+            <ul class="dads-menu-list__list">
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+              <li><a class="dads-menu-list__item" href="#" data-type="standard" data-size="regular"><span class="dads-menu-list__label">メニューアイテム</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </dads-mega-menu>
+    </li>
+  </ul>
+</nav>
+
+<style>
+  body,
+  .sb-show-main.sb-main-padded {
+    margin: 0;
+    padding: 0;
+  }
+
+  .horizontal-menu-container {
+    border-bottom: 1px solid var(--color-neutral-solid-gray-420);
+  }
+
+  .dads-horizontal-menu {
+    margin-right: auto;
+    margin-left: auto;
+    max-width: calc(1013 / 16 * 1rem);
+    border-bottom: 0;
+  }
+
+  .dads-mega-menu {
+    background-color: #FFFAFA;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='290' height='143' fill='none' viewBox='50 0 290 143'%3E%3Cpath fill='%23fff' stroke='%23ff5454' d='M199.6 77.1c-4 7-16 11.8-16 11.8S181 76 185 69c2.8-5 8.3-7.8 10.6-9.4l.7 6.3 5.7-2.8c0 2.9.4 9-2.4 14ZM171.8 70.6c5.5 6 6.1 19 6.1 19s-12.8-1.7-18.4-7.6c-4-4.2-4.9-10.3-5.7-13l6.3 1.3-1-6.3c2.7 1 8.7 2.4 12.7 6.6ZM157 95c7.3-3.3 19.9 0 19.9 0s-5.6 11.8-12.9 15.2c-5.2 2.5-11.3 1.5-14.2 1.5l3.2-5.6-6.3-1.1c1.8-2.2 5-7.5 10.3-10ZM175.6 116.7c-1-8 6.2-19 6.2-19s9.4 9 10.4 17c.8 5.7-2 11.2-3 13.9l-4.3-4.8-3 5.7c-1.5-2.4-5.5-7.1-6.2-12.8ZM202 105.6c-8-1.5-16.1-11.7-16.1-11.7s11.4-6.2 19.3-4.7c5.7 1 10 5.5 12.3 7.2l-5.9 2.6 4.5 4.6c-2.8.8-8.5 3.1-14.1 2ZM85.1 26.7c1.8 16-12.7 37.7-12.7 37.7s-18.6-18-20.5-34c-1.3-11.5 4.4-22.5 6.4-27.8l8.4 9.6L73 1c3 4.8 11 14.3 12.2 25.7ZM32.2 48.2C48 51.5 64.2 72 64.2 72s-23 12.2-38.8 9C14.1 78.6 5.4 70 1 66.3l11.7-5-8.8-9.4c5.6-1.5 17-6 28.3-3.7ZM36.4 105.2c8-14 32.4-23 32.4-23s4.5 25.5-3.4 39.6c-5.7 10-16.8 15.5-21.5 18.7l-1.2-12.7-11.6 5.4c.3-5.7-.4-18 5.3-28ZM91.8 118.9c-10.8-12-12-38-12-38s25.8 3.6 36.7 15.5c7.8 8.5 9.6 20.7 11.2 26.2l-12.5-2.8 1.6 12.6c-5.3-2-17.3-5.1-25-13.6ZM122 70.3C107.1 77 82 70 82 70s11.4-23.4 26.1-30.1c10.5-4.8 22.7-2.8 28.4-2.5l-6.6 11 12.6 2.4c-3.6 4.4-10.2 14.8-20.7 19.5ZM238.4 123c-5.7-3.8-8.9-14.1-8.9-14.1s10.8-1.3 16.5 2.3c4 2.6 6 7.3 7.3 9.4l-5.4.2 2 5c-2.3-.3-7.5-.3-11.5-2.9ZM326.8 104.8c-7.8 2.3-19.7-3-19.7-3s7.3-10.8 15-13c5.6-1.7 11.5.2 14.3.7l-4 5 6 2.1c-2 2-6.1 6.6-11.6 8.2Z'/%3E%3C/svg%3E");
+    background-position: left bottom;
+    background-repeat: no-repeat;
+  }
+
+  .dads-menu-list__item:any-link {
+    color: var(--color-primitive-blue-1000);
+    text-decoration: underline;
+    text-decoration-thickness: calc(1 / 16 * 1rem);
+    text-underline-offset: calc(3 / 16 * 1rem);
+  }
+
+  .dads-menu-list__item:visited {
+    color: var(--color-primitive-magenta-900);
+  }
+
+  @media (hover: hover) {
+    .dads-menu-list__item:hover {
+      background: transparent;
+      color: var(--color-primitive-blue-900);
+      text-decoration-thickness: calc(3 / 16 * 1rem);
+    }
+  }
+
+  .dads-menu-list__item:active {
+    color: var(--color-primitive-orange-800);
+    text-decoration-thickness: calc(1 / 16 * 1rem);
+  }
+</style>
+
+
+<script type="module">
+  document.querySelector("button[popovertarget]")?.click();
+</script>
+
+</body>
+</html>

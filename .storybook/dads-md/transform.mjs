@@ -105,7 +105,7 @@ export function transformMarkdown(source, filename) {
     let expr = v;
     if (hash) {
       usesHtmlFragment = true;
-      expr = `new HtmlFragment(${v}, ${JSON.stringify(hash)}).toString({ trimBlankLines: true })`;
+      expr = `new HtmlFragment(${v}, ${JSON.stringify(hash)}).toString()`;
     }
     out.push(`<Source code={${expr}} language="${lang}" />`);
   }
