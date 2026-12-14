@@ -14,7 +14,6 @@
   --_gap: calc(4 / 16 * 1rem);
   --_checkbox-size: calc(24 / 16 * 1rem);
   --_checkbox-border-width: calc(2 / 16 * 1rem);
-  --_checkbox-scale: 1;
   --_checkbox-baseline-offset: calc(3 / 16 * 1rem);
   --_label-font-size: calc(16 / 16 * 1rem);
 }
@@ -23,7 +22,6 @@
   --_gap: calc(8 / 16 * 1rem);
   --_checkbox-size: calc(32 / 16 * 1rem);
   --_checkbox-border-width: calc(2 / 16 * 1rem);
-  --_checkbox-scale: calc(20 / 14);
   --_checkbox-baseline-offset: calc(6 / 16 * 1rem);
   --_label-font-size: calc(16 / 16 * 1rem);
 }
@@ -32,7 +30,6 @@
   --_gap: calc(8 / 16 * 1rem);
   --_checkbox-size: calc(44 / 16 * 1rem);
   --_checkbox-border-width: calc(3 / 16 * 1rem);
-  --_checkbox-scale: calc(27 / 14);
   --_checkbox-baseline-offset: calc(10 / 16 * 1rem);
   --_label-font-size: calc(17 / 16 * 1rem);
 }
@@ -58,7 +55,8 @@
   .dads-checkbox__checkbox:has(
     :not(:focus, :disabled, [aria-disabled="true"]):hover
   ) {
-    background-color: var(--color-neutral-solid-gray-420);
+    box-shadow: inset 0 0 0 calc(var(--_checkbox-size) / 2)
+      var(--color-neutral-solid-gray-420);
   }
 }
 
@@ -70,13 +68,13 @@
   --_border-hover-color: var(--color-neutral-black);
   --_check-color: var(--color-neutral-white);
 
+  position: relative;
   margin: 0;
   appearance: none;
   width: 75%;
   height: 75%;
   border-radius: calc(2 / 18 * 100%);
-  background-color: var(--_base-color);
-  background-clip: padding-box;
+  background-color: transparent;
   border: var(--_checkbox-border-width) solid var(--_border-color);
 }
 
@@ -87,14 +85,19 @@
 }
 
 @media (hover: hover) {
-  .dads-checkbox__input:not(:disabled, [aria-disabled="true"]):hover {
+  .dads-checkbox__input:not(
+    :checked,
+    :indeterminate,
+    :disabled,
+    [aria-disabled="true"]
+  ):hover {
     border-color: var(--_border-hover-color);
   }
 }
 
 .dads-checkbox__input:is(:checked, :indeterminate) {
-  border-color: var(--_accent-color);
-  background-color: var(--_accent-color);
+  --_selected-color: var(--_accent-color);
+  border-color: var(--_selected-color);
 }
 
 @media (hover: hover) {
@@ -102,31 +105,65 @@
     :disabled,
     [aria-disabled="true"]
   ):hover {
-    border-color: var(--_accent-hover-color);
-    background-color: var(--_accent-hover-color);
+    --_selected-color: var(--_accent-hover-color);
   }
 }
 
-.dads-checkbox__input::before {
-  display: none;
-  width: calc(14 / 16 * 1rem);
-  height: calc(14 / 16 * 1rem);
-  background-color: var(--_check-color);
-  transform-origin: left top;
-  transform: scale(var(--_checkbox-scale, 1));
+.dads-checkbox__input::before,
+.dads-checkbox__input:is(:checked, :indeterminate)::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   content: "";
 }
 
-.dads-checkbox__input:checked::before {
-  display: block;
-  clip-path: path(
-    "M5.6,11.2L12.65,4.15L11.25,2.75L5.6,8.4L2.75,5.55L1.35,6.95L5.6,11.2Z"
+.dads-checkbox__input::before {
+  border-radius: inherit;
+  background-color: var(--_base-color);
+}
+
+/* The mark color shows through the cutout in the accent fill. */
+.dads-checkbox__input:is(:checked, :indeterminate)::before {
+  background-color: var(--_check-color);
+}
+
+.dads-checkbox__input:is(:checked, :indeterminate)::after {
+  background-color: var(--_selected-color);
+}
+
+/* Close the outer rectangle before tracing the cutout. */
+.dads-checkbox__input:checked::after {
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    40% 80%,
+    90% 30%,
+    80% 20%,
+    40% 60%,
+    20% 40%,
+    10% 50%,
+    40% 80%
   );
 }
 
-.dads-checkbox__input:indeterminate::before {
-  display: block;
-  clip-path: path("M2,6h10v2H2Z");
+.dads-checkbox__input:indeterminate::after {
+  clip-path: polygon(
+    evenodd,
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 0,
+    14% 43%,
+    86% 43%,
+    86% 57%,
+    14% 57%,
+    14% 43%
+  );
 }
 
 .dads-checkbox__input[aria-invalid="true"] {
@@ -145,6 +182,10 @@
 }
 
 @media (forced-colors: active) {
+  .dads-checkbox__input::before {
+    background-color: Canvas;
+  }
+
   .dads-checkbox__input,
   .dads-checkbox__input[aria-invalid="true"] {
     --_accent-color: Highlight;
