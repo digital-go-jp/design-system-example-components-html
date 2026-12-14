@@ -61,7 +61,8 @@
   .dads-radio__radio:has(
     :not(:focus, :disabled, [aria-disabled="true"]):hover
   ) {
-    background-color: var(--color-neutral-solid-gray-420);
+    box-shadow: inset 0 0 0 calc(var(--_radio-size) / 2)
+      var(--color-neutral-solid-gray-420);
   }
 }
 
@@ -78,7 +79,7 @@
   width: var(--_radio-outer-size);
   height: var(--_radio-outer-size);
   border-radius: 51%;
-  background-color: var(--_base-color);
+  background-color: transparent;
   border: var(--_radio-border-width) solid var(--_border-color);
 }
 
@@ -89,39 +90,41 @@
 }
 
 @media (hover: hover) {
-  .dads-radio__input:not(:disabled, [aria-disabled="true"]):hover {
+  .dads-radio__input:not(:checked, :disabled, [aria-disabled="true"]):hover {
     border-color: var(--_border-hover-color);
   }
 }
 
 .dads-radio__input:checked {
-  border-color: var(--_accent-color);
+  --_selected-color: var(--_accent-color);
+
+  border-color: var(--_selected-color);
 }
 
 @media (hover: hover) {
   .dads-radio__input:checked:not(:disabled, [aria-disabled="true"]):hover {
-    border-color: var(--_accent-hover-color);
+    --_selected-color: var(--_accent-hover-color);
   }
 }
 
-.dads-radio__input:checked::before {
+.dads-radio__input::before,
+.dads-radio__input:checked::after {
   position: absolute;
   inset: 0;
-  margin: auto;
-  width: var(--_radio-inner-size);
-  height: var(--_radio-inner-size);
-  border-radius: 51%;
-  background-color: var(--_accent-color);
+  border-radius: inherit;
+  pointer-events: none;
   content: "";
 }
 
-@media (hover: hover) {
-  .dads-radio__input:checked:not(
-    :disabled,
-    [aria-disabled="true"]
-  ):hover::before {
-    background-color: var(--_accent-hover-color);
-  }
+.dads-radio__input::before {
+  background-color: var(--_base-color);
+}
+
+.dads-radio__input:checked::after {
+  margin: auto;
+  width: var(--_radio-inner-size);
+  height: var(--_radio-inner-size);
+  background-color: var(--_selected-color);
 }
 
 .dads-radio__input[aria-invalid="true"] {
@@ -140,6 +143,10 @@
 }
 
 @media (forced-colors: active) {
+  .dads-radio__input::before {
+    background-color: Canvas;
+  }
+
   .dads-radio__input,
   .dads-radio__input[aria-invalid="true"] {
     --_accent-color: Highlight;
