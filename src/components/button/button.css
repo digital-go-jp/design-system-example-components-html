@@ -4,7 +4,7 @@
   --button-active-color: var(--color-key-1200);
   --button-outline-hover-bg-color: var(--color-key-200);
   --button-outline-active-bg-color: var(--color-key-300);
-  --_button-border-width: 0;
+  --_button-border-width: 0px;
   display: flex;
   align-items: center;
   justify-content: center;
