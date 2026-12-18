@@ -11,6 +11,8 @@
 .dads-step-navigation[data-size="normal"] {
   --_number-size: calc(44 / 16 * 1rem);
   --_number-margin: calc(4 / 16 * 1rem);
+  --_number-border-width: 2px;
+  --_state-icon-offset-x: calc(6 / 16 * 1rem);
   --_outline-width: calc(2 / 16 * 1rem);
   --_title-margin: calc(24 / 16 * 1rem);
   --_description-margin: calc(8 / 16 * 1rem);
@@ -19,6 +21,8 @@
 .dads-step-navigation[data-size="small"] {
   --_number-size: calc(32 / 16 * 1rem);
   --_number-margin: calc(3 / 16 * 1rem);
+  --_number-border-width: 1px;
+  --_state-icon-offset-x: calc(4 / 16 * 1rem);
   --_outline-width: calc(1 / 16 * 1rem);
   --_title-margin: calc(20 / 16 * 1rem);
   --_description-margin: calc(4 / 16 * 1rem);
@@ -91,7 +95,7 @@
   width: fit-content;
   height: var(--_number-size);
   min-width: var(--_number-size);
-  border: 2px solid;
+  border: var(--_number-border-width) solid;
   border-radius: 50%;
   background-color: var(--color-neutral-white);
   padding: 0 calc(2 / 16 * 1rem) calc(2 / 16 * 1rem);
@@ -105,7 +109,6 @@
 
 .dads-step-navigation[data-size="small"] .dads-step-navigation__number {
   margin: calc(3 / 16 * 1rem);
-  border-width: 1px;
   font-size: calc(16 / 16 * 1rem);
 }
 
@@ -116,9 +119,19 @@
   border-color: var(--color-neutral-solid-gray-800);
 }
 
-.dads-step-navigation__step[data-state="completed"]
+.dads-step-navigation__step:is([data-state="done"], [data-state="completed-2"])
   .dads-step-navigation__number {
   background-color: var(--color-neutral-solid-gray-50);
+}
+
+.dads-step-navigation__step[data-state="completed-1"] {
+  --_check-bg: var(--color-semantic-success-2);
+}
+
+.dads-step-navigation__step[data-state="completed-1"]
+  .dads-step-navigation__number {
+  background-color: var(--color-primitive-green-50);
+  color: var(--color-semantic-success-2);
 }
 
 .dads-step-navigation__step[data-state="error"] .dads-step-navigation__number {
@@ -143,18 +156,6 @@
     background-color: CanvasText;
     color: Canvas;
     forced-color-adjust: none;
-  }
-
-  .dads-step-navigation__step[data-state="completed"]
-    .dads-step-navigation__state-icon
-    circle {
-    fill: CanvasText;
-  }
-
-  .dads-step-navigation__step[data-state="completed"]
-    .dads-step-navigation__state-icon
-    path {
-    fill: Canvas;
   }
 
   .dads-step-navigation__step[data-state="editing"]
@@ -204,15 +205,10 @@
 
 .dads-step-navigation__state-icon {
   position: absolute;
-  top: calc(-10 / 16 * 1rem);
-  left: calc(50% + calc(6 / 16 * 1rem));
+  top: calc(-8 / 16 * 1rem - var(--_number-border-width));
+  left: calc(50% + var(--_state-icon-offset-x));
   border-radius: 50%;
   background-color: var(--color-neutral-white);
-}
-
-.dads-step-navigation[data-size="small"] .dads-step-navigation__state-icon {
-  top: calc(-9 / 16 * 1rem);
-  left: calc(50% + calc(4 / 16 * 1rem));
 }
 
 .dads-step-navigation__state-icon > svg {
@@ -225,6 +221,44 @@
   > svg {
   width: calc(20 / 16 * 1rem);
   height: calc(20 / 16 * 1rem);
+}
+
+.dads-step-navigation__state-check {
+  --_check-fg: var(--color-neutral-white);
+  fill: var(--_check-bg, var(--color-neutral-solid-gray-800));
+}
+
+.dads-step-navigation__state-check path {
+  fill: var(--_check-fg);
+}
+
+.dads-step-navigation__step:is(
+    [data-state="completed-1"],
+    [data-state="completed-2"]
+  )
+  .dads-step-navigation__state-check
+  path {
+  transform-origin: center;
+  scale: 0.85;
+}
+
+.dads-step-navigation__state-check .dads-step-navigation__check-ring {
+  fill: none;
+  stroke: var(--_check-fg);
+}
+
+@media (forced-colors: active) {
+  .dads-step-navigation__state-check {
+    --_check-fg: Canvas;
+    fill: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .dads-step-navigation__step[data-state="completed-1"]
+    .dads-step-navigation__state-check {
+    --_check-fg: HighlightText;
+    fill: Highlight;
+  }
 }
 
 .dads-step-navigation__state-label {
@@ -241,10 +275,9 @@
   text-align: center;
 }
 
-.dads-step-navigation[data-size="small"]
-  .dads-step-navigation__state-label {
-    inset: calc(100% + calc(4 / 16 * 1rem)) -100% 0;
-    line-height: 1;
+.dads-step-navigation[data-size="small"] .dads-step-navigation__state-label {
+  inset: calc(100% + calc(4 / 16 * 1rem)) -100% 0;
+  line-height: 1;
 }
 
 .dads-step-navigation__title {

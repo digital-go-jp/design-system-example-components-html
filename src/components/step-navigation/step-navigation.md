@@ -32,17 +32,17 @@
 
 ### バリエーション
 
-| 属性 | 値 | 説明 |
-| --- | --- | --- |
-| `data-orientation` | `horizontal`, `vertical` | ステップ表示の向き |
-| `data-size` | `normal`, `small` | ステップ表示のサイズ |
+| 属性               | 値                       | 説明                 |
+| ------------------ | ------------------------ | -------------------- |
+| `data-orientation` | `horizontal`, `vertical` | ステップ表示の向き   |
+| `data-size`        | `normal`, `small`        | ステップ表示のサイズ |
 
 ### ステップの位置属性
 
-| 属性 | 説明 |
-| --- | --- |
+| 属性         | 説明                                                              |
+| ------------ | ----------------------------------------------------------------- |
 | `data-first` | 最初のステップであることを示す（上部/左部の接続線を非表示にする） |
-| `data-last` | 最後のステップであることを示す（下部/右部の接続線を非表示にする） |
+| `data-last`  | 最後のステップであることを示す（下部/右部の接続線を非表示にする） |
 
 ## 使い方
 
@@ -72,11 +72,17 @@
 
 [step-reached.html](./step-reached.html#.dads-step-navigation__step)
 
-#### 完了済み
+#### 済み（Done）
 
-`data-state="completed"`を設定し、アイコンを表示します。
+`data-state="done"`を設定し、アイコンを表示します。
 
-[step-completed.html](./step-completed.html#.dads-step-navigation__step)
+[step-done.html](./step-done.html#.dads-step-navigation__step)
+
+#### 完了（Completed）
+
+`data-state="completed-1"`を設定し、アイコンを表示します。`data-state="completed-2"`を指定するとニュートラルカラーの完了状態になります。
+
+[step-completed-1.html](./step-completed-1.html#.dads-step-navigation__step)
 
 #### 編集中
 
@@ -111,7 +117,7 @@
 ```html
 <div class="dads-step-navigation" ...>
   <ul>
-    <li class="dads-step-navigation__step" data-state="completed">
+    <li class="dads-step-navigation__step" data-state="done">
       <button class="dads-step-navigation__header" type="button">
         ...
       </button>
@@ -136,10 +142,10 @@
 </div>
 ```
 
-| プロパティ | デフォルト値 | 説明 |
-| --- | --- | --- |
-| `--_step-width` | `320` | ステップの幅（px単位の数値、単位なし） |
-| `--_step-min-width` | `160` | ステップの最小幅（px単位の数値、単位なし） |
+| プロパティ          | デフォルト値 | 説明                                       |
+| ------------------- | ------------ | ------------------------------------------ |
+| `--_step-width`     | `320`        | ステップの幅（px単位の数値、単位なし）     |
+| `--_step-min-width` | `160`        | ステップの最小幅（px単位の数値、単位なし） |
 
 ### アクセシビリティ
 
