@@ -5484,7 +5484,7 @@
       }
     },
     "step-navigation": {
-      "name": "ステップナビゲーション",
+      "name": "ステップ表示",
       "sourceDir": "src/components/step-navigation",
       "files": {
         "css": [
@@ -5499,7 +5499,7 @@
         "references": [
           {
             "type": "story",
-            "entryId": "components-ステップナビゲーション--playground",
+            "entryId": "components-ステップ表示--playground",
             "exportName": "Playground",
             "parameters": {
               "controls": ""
@@ -5527,7 +5527,12 @@
           },
           {
             "type": "example",
-            "exampleId": "step-completed",
+            "exampleId": "step-done",
+            "selector": ".dads-step-navigation__step"
+          },
+          {
+            "type": "example",
+            "exampleId": "step-completed-1",
             "selector": ".dads-step-navigation__step"
           },
           {
@@ -5605,8 +5610,21 @@
             "js": []
           }
         },
-        "step-completed": {
-          "html": "src/components/step-navigation/step-completed.html",
+        "step-completed-1": {
+          "html": "src/components/step-navigation/step-completed-1.html",
+          "dependencies": [],
+          "additionalFiles": {
+            "css": [],
+            "js": [],
+            "assets": []
+          },
+          "externalResources": {
+            "css": [],
+            "js": []
+          }
+        },
+        "step-completed-2": {
+          "html": "src/components/step-navigation/step-completed-2.html",
           "dependencies": [],
           "additionalFiles": {
             "css": [],
@@ -5620,6 +5638,19 @@
         },
         "step-default": {
           "html": "src/components/step-navigation/step-default.html",
+          "dependencies": [],
+          "additionalFiles": {
+            "css": [],
+            "js": [],
+            "assets": []
+          },
+          "externalResources": {
+            "css": [],
+            "js": []
+          }
+        },
+        "step-done": {
+          "html": "src/components/step-navigation/step-done.html",
           "dependencies": [],
           "additionalFiles": {
             "css": [],
@@ -5685,60 +5716,70 @@
         }
       },
       "storybook": {
-        "title": "Components/ステップナビゲーション",
-        "defaultEntryId": "components-ステップナビゲーション--docs",
-        "defaultEntryPath": "/docs/components-ステップナビゲーション--docs",
+        "title": "Components/ステップ表示",
+        "defaultEntryId": "components-ステップ表示--docs",
+        "defaultEntryPath": "/docs/components-ステップ表示--docs",
         "docs": {
-          "id": "components-ステップナビゲーション--docs"
+          "id": "components-ステップ表示--docs"
         },
         "stories": [
           {
-            "id": "components-ステップナビゲーション--playground",
+            "id": "components-ステップ表示--playground",
             "name": "Playground",
             "exportName": "Playground"
           },
           {
-            "id": "components-ステップナビゲーション--as-navigation",
+            "id": "components-ステップ表示--as-navigation",
             "name": "As Navigation",
             "exportName": "AsNavigation"
           },
           {
-            "id": "components-ステップナビゲーション--number-only",
+            "id": "components-ステップ表示--number-only",
             "name": "Number Only",
             "exportName": "NumberOnly"
           },
           {
-            "id": "components-ステップナビゲーション--set-step-width",
+            "id": "components-ステップ表示--set-step-width",
             "name": "Set Step Width",
             "exportName": "SetStepWidth"
           },
           {
-            "id": "components-ステップナビゲーション--step-default",
+            "id": "components-ステップ表示--step-default",
             "name": "Step / Default",
             "exportName": "StepDefault"
           },
           {
-            "id": "components-ステップナビゲーション--step-reached",
+            "id": "components-ステップ表示--step-reached",
             "name": "Step / Reached",
             "exportName": "StepReached"
           },
           {
-            "id": "components-ステップナビゲーション--step-completed",
-            "name": "Step / Completed",
-            "exportName": "StepCompleted"
+            "id": "components-ステップ表示--step-done",
+            "name": "Step / Done",
+            "exportName": "StepDone"
           },
           {
-            "id": "components-ステップナビゲーション--step-editing",
+            "id": "components-ステップ表示--step-completed-1",
+            "name": "Step / Completed 1",
+            "exportName": "StepCompleted1"
+          },
+          {
+            "id": "components-ステップ表示--step-completed-2",
+            "name": "Step / Completed 2",
+            "exportName": "StepCompleted2"
+          },
+          {
+            "id": "components-ステップ表示--step-editing",
             "name": "Step / Editing",
             "exportName": "StepEditing"
           },
           {
-            "id": "components-ステップナビゲーション--step-error",
+            "id": "components-ステップ表示--step-error",
             "name": "Step / Error",
             "exportName": "StepError"
           },
           {
-            "id": "components-ステップナビゲーション--step-skipped",
+            "id": "components-ステップ表示--step-skipped",
             "name": "Step / Skipped",
             "exportName": "StepSkipped"
           }
