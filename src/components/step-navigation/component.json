@@ -1,6 +1,6 @@
 {
   "$schema": "../component.schema.json",
-  "name": "ステップナビゲーション",
+  "name": "ステップ表示",
   "files": {
     "css": ["step-navigation.css"],
     "js": []

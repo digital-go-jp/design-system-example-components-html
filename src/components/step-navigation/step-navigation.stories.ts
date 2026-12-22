@@ -6,15 +6,17 @@ import asNavigation from "./as-navigation.html?raw";
 import numberOnly from "./number-only.html?raw";
 import playground from "./playground.html?raw";
 import setStepWidth from "./set-step-width.html?raw";
-import stepCompleted from "./step-completed.html?raw";
+import stepCompleted1 from "./step-completed-1.html?raw";
+import stepCompleted2 from "./step-completed-2.html?raw";
 import stepDefault from "./step-default.html?raw";
+import stepDone from "./step-done.html?raw";
 import stepEditing from "./step-editing.html?raw";
 import stepError from "./step-error.html?raw";
 import stepReached from "./step-reached.html?raw";
 import stepSkipped from "./step-skipped.html?raw";
 
 const meta = {
-  title: "Components/ステップナビゲーション",
+  title: "Components/ステップ表示",
 } satisfies Meta;
 
 export default meta;
@@ -99,6 +101,7 @@ export const SetStepWidth: StoryObj<SetStepWidthProps> = {
 };
 
 interface StepProps {
+  size: "normal" | "small";
   interaction: "none" | "link" | "button";
   first: boolean;
   last: boolean;
@@ -119,6 +122,8 @@ const renderStep = (html: string, args: StepProps) => {
   if (!header) throw new Error();
   if (!title) throw new Error();
   if (!desc) throw new Error();
+
+  stepNav.setAttribute("data-size", args.size);
 
   if (args.interaction === "link") {
     stepNav.tagName = "NAV";
@@ -159,6 +164,7 @@ const renderStep = (html: string, args: StepProps) => {
 };
 
 const stepArgTypes = {
+  size: { control: "radio", options: ["normal", "small"] },
   interaction: {
     control: "radio",
     options: ["none", "link", "button"],
@@ -171,6 +177,7 @@ const stepArgTypes = {
 } as const;
 
 const stepArgs = {
+  size: "normal",
   interaction: "none",
   first: false,
   last: false,
@@ -193,9 +200,23 @@ export const StepReached: StoryObj<StepProps> = {
   args: stepArgs,
 };
 
-export const StepCompleted: StoryObj<StepProps> = {
-  name: "Step / Completed",
-  render: (args) => renderStep(stepCompleted, args),
+export const StepDone: StoryObj<StepProps> = {
+  name: "Step / Done",
+  render: (args) => renderStep(stepDone, args),
+  argTypes: stepArgTypes,
+  args: stepArgs,
+};
+
+export const StepCompleted1: StoryObj<StepProps> = {
+  name: "Step / Completed 1",
+  render: (args) => renderStep(stepCompleted1, args),
+  argTypes: stepArgTypes,
+  args: stepArgs,
+};
+
+export const StepCompleted2: StoryObj<StepProps> = {
+  name: "Step / Completed 2",
+  render: (args) => renderStep(stepCompleted2, args),
   argTypes: stepArgTypes,
   args: stepArgs,
 };

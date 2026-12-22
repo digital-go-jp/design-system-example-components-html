@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>リンク付き（ナビゲーションとして使用）｜ステップナビゲーション</title>
+<title>リンク付き（ナビゲーションとして使用）｜ステップ表示</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap" rel="stylesheet">
@@ -15,18 +15,18 @@
 <nav class="dads-step-navigation" data-orientation="horizontal" data-size="normal" aria-label="ステップ">
   <p class="dads-u-visually-hidden">全3ステップ中、2ステップ目まで到達済み</p>
   <ul>
-    <li class="dads-step-navigation__step" data-state="completed" data-first>
+    <li class="dads-step-navigation__step" data-state="done" data-first>
       <a class="dads-step-navigation__header" href="#">
         <span class="dads-u-visually-hidden">ステップ</span>
         <span class="dads-step-navigation__number">
           1
           <span class="dads-step-navigation__state-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-              <circle cx="12" cy="12" r="12" fill="#666"/>
-              <path d="M10 17.5 19.8 8l-1.5-1.5-8.1 8-4.1-4L4.5 12l5.6 5.5Z" fill="#fff"/>
+            <svg class="dads-step-navigation__state-check" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="12"/>
+              <path d="M10 17.5 19.8 8l-1.5-1.5-8.1 8-4.1-4L4.5 12l5.6 5.5Z"/>
             </svg>
           </span>
-          <span class="dads-u-visually-hidden">完了</span>
+          <span class="dads-u-visually-hidden">済み</span>
         </span>
         <span class="dads-step-navigation__title">ステップのタイトル</span>
       </a>
