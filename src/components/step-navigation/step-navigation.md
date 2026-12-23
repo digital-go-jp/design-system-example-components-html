@@ -4,7 +4,7 @@
 
 ## コンポーネントのガイドライン
 
-[ステップナビゲーション（概要）｜デジタル庁デザインシステムβ版](https://design.digital.go.jp/dads/components/step-navigation/)
+[ステップ表示（概要）｜デジタル庁デザインシステムβ版](https://design.digital.go.jp/dads/components/step-navigation/)
 
 ## ソースコード
 
@@ -32,17 +32,17 @@
 
 ### バリエーション
 
-| 属性 | 値 | 説明 |
-| --- | --- | --- |
-| `data-orientation` | `horizontal`, `vertical` | ステップナビゲーションの向き |
-| `data-size` | `normal`, `small` | ステップナビゲーションのサイズ |
+| 属性               | 値                       | 説明                 |
+| ------------------ | ------------------------ | -------------------- |
+| `data-orientation` | `horizontal`, `vertical` | ステップ表示の向き   |
+| `data-size`        | `normal`, `small`        | ステップ表示のサイズ |
 
 ### ステップの位置属性
 
-| 属性 | 説明 |
-| --- | --- |
+| 属性         | 説明                                                              |
+| ------------ | ----------------------------------------------------------------- |
 | `data-first` | 最初のステップであることを示す（上部/左部の接続線を非表示にする） |
-| `data-last` | 最後のステップであることを示す（下部/右部の接続線を非表示にする） |
+| `data-last`  | 最後のステップであることを示す（下部/右部の接続線を非表示にする） |
 
 ## 使い方
 
@@ -72,11 +72,17 @@
 
 [step-reached.html](./step-reached.html#.dads-step-navigation__step)
 
-#### 完了済み
+#### 済み（Done）
 
-`data-state="completed"`を設定し、アイコンを表示します。
+`data-state="done"`を設定し、アイコンを表示します。
 
-[step-completed.html](./step-completed.html#.dads-step-navigation__step)
+[step-done.html](./step-done.html#.dads-step-navigation__step)
+
+#### 完了（Completed）
+
+`data-state="completed-1"`を設定し、アイコンを表示します。`data-state="completed-2"`を指定するとニュートラルカラーの完了状態になります。
+
+[step-completed-1.html](./step-completed-1.html#.dads-step-navigation__step)
 
 #### 編集中
 
@@ -111,7 +117,7 @@
 ```html
 <div class="dads-step-navigation" ...>
   <ul>
-    <li class="dads-step-navigation__step" data-state="completed">
+    <li class="dads-step-navigation__step" data-state="done">
       <button class="dads-step-navigation__header" type="button">
         ...
       </button>
@@ -122,13 +128,13 @@
 
 ### 番号のみで使用する
 
-タイトルと説明を省略し、番号のみのステップナビゲーションにできます。
+タイトルと説明を省略し、番号のみのステップ表示にできます。
 
 [number-only.html](./number-only.html#.dads-step-navigation)
 
 ### ステップ幅をカスタマイズする（水平方向のみ）
 
-水平方向のステップナビゲーションでは、CSSカスタムプロパティでステップの幅を調整できます。
+水平方向のステップ表示では、CSSカスタムプロパティでステップの幅を調整できます。
 
 ```html
 <div class="dads-step-navigation" data-orientation="horizontal" data-size="normal" style="--_step-width: 200; --_step-min-width: 120;">
@@ -136,10 +142,10 @@
 </div>
 ```
 
-| プロパティ | デフォルト値 | 説明 |
-| --- | --- | --- |
-| `--_step-width` | `320` | ステップの幅（px単位の数値、単位なし） |
-| `--_step-min-width` | `160` | ステップの最小幅（px単位の数値、単位なし） |
+| プロパティ          | デフォルト値 | 説明                                       |
+| ------------------- | ------------ | ------------------------------------------ |
+| `--_step-width`     | `320`        | ステップの幅（px単位の数値、単位なし）     |
+| `--_step-min-width` | `160`        | ステップの最小幅（px単位の数値、単位なし） |
 
 ### アクセシビリティ
 

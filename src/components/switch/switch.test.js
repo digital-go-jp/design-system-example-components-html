@@ -13,11 +13,7 @@ afterEach(() => {
 
 const switchOnOffHTML = (extraAttrs = "") => `
 <dads-switch-on-off class="dads-switch-on-off">
-  <button id="switch" type="button" role="switch" aria-checked="false" data-js-toggle ${extraAttrs}>
-    <span class="dads-switch-on-off__track" aria-hidden="true">
-      <span class="dads-switch-on-off__thumb"></span>
-    </span>
-  </button>
+  <button id="switch" type="button" role="switch" aria-label="スイッチ" aria-checked="false" data-js-toggle ${extraAttrs}></button>
 </dads-switch-on-off>`;
 
 const mountSwitchOnOff = (extraAttrs = "") => {
@@ -111,11 +107,6 @@ const switchModeHTML = (extraAttrs = "") => `
   <button type="button" class="dads-switch-mode__option" role="switch" aria-checked="true" data-js-option>
     <span class="dads-switch-mode__label">モード1</span>
   </button>
-  <span class="dads-switch-mode__control" aria-hidden="true">
-    <span class="dads-switch-mode__rail">
-      <span class="dads-switch-mode__thumb"></span>
-    </span>
-  </span>
   <button type="button" class="dads-switch-mode__option" role="switch" aria-checked="false" data-js-option>
     <span class="dads-switch-mode__label">モード2</span>
   </button>
@@ -199,11 +190,6 @@ describe("SwitchMode", () => {
   <button type="button" class="dads-switch-mode__option" role="switch" aria-checked="true" aria-disabled="true" data-js-option>
     <span class="dads-switch-mode__label">モード1</span>
   </button>
-  <span class="dads-switch-mode__control" aria-hidden="true">
-    <span class="dads-switch-mode__rail">
-      <span class="dads-switch-mode__thumb"></span>
-    </span>
-  </span>
   <button type="button" class="dads-switch-mode__option" role="switch" aria-checked="false" data-js-option>
     <span class="dads-switch-mode__label">モード2</span>
   </button>

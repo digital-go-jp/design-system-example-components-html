@@ -1,9 +1,9 @@
-import { expect, test } from "@playwright/test";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PNG } from "pngjs";
+import { expect, test } from "@playwright/test";
 import pixelmatch from "pixelmatch";
+import { PNG } from "pngjs";
 
 const NORMALIZE_CSS_PATH = fileURLToPath(import.meta.resolve("normalize.css"));
 const PREFLIGHT_CSS_PATH = fileURLToPath(
@@ -47,7 +47,8 @@ const applyCssAndCleanup = async (page, cssText, options) => {
         });
       }
     },
-    [cssText, options],
+    // setup関数はブラウザーへシリアライズせず、データだけを渡す。
+    [cssText, { ignoreElements: options.ignoreElements ?? [] }],
   );
 };
 
@@ -60,6 +61,7 @@ const compareWithBaseline = async (page, filePath, cssText, options) => {
   // 1. ページを読み込み、前処理のみ適用してベースラインスクリーンショットを取得
   await page.goto(`file://${filePath}`, { waitUntil: "networkidle" });
   await applyCssAndCleanup(page, null, options);
+  await options.setup?.(page);
   const baselineBuffer = await page.screenshot({ fullPage: true });
 
   // 2. 同じセッションで、リセットCSSを<head>の先頭に注入し再スクリーンショット
@@ -130,6 +132,16 @@ const compareWithBaseline = async (page, filePath, cssText, options) => {
   expect(numDiffPixels).toBe(0);
 };
 
+/**
+ * @param {string} name
+ * @param {string} filePath
+ * @param {Object} [options]
+ * @param {string[]} [options.ignoreElements] 撮影から除外する要素。
+ * @param {(page: import('@playwright/test').Page) => Promise<void>} [options.setup]
+ * 読み込みと共通前処理の後、ベースライン撮影前に一度だけ実行する。
+ * 操作後の表示をアサートして待機すること。比較画像は同じページ状態で撮影するため、
+ * CSS注入後には再実行しない（開閉等の操作を二重に実行しない）。
+ */
 export const resetCssVrt = (name, filePath, options = {}) => {
   test.describe(`[${name}]リセットCSS切り替えのVRTテスト`, () => {
     test("Normalize.css適用時の表示に変化がないこと", async ({ page }) => {
